@@ -2,7 +2,7 @@
 // BYOB Journal — Electron Main Process
 // Manages the native desktop window lifecycle.
 // ══════════════════════════════════════════════════════════════
-const { app, BrowserWindow, ipcMain, nativeImage } = require('electron');
+const { app, BrowserWindow, ipcMain, nativeImage, Notification, shell } = require('electron');
 const fs = require('fs/promises');
 const path = require('path');
 const { pathToFileURL } = require('url');
@@ -373,6 +373,125 @@ ipcMain.handle('news:calendar', (event, force) => {
     return readNews(force===true);
 });
 
+// AI Daily Briefing — shared read-only endpoint, isolated from journal data.
+const AI_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzXRZKUzj8gE0NVkdtGXz_v237CU0iNiyZT71XuUklh-aOMlnIG7Z6icuWV0Muofs38/exec';
+const AI_USER_ID = 'byob_shared';
+// Set once on the developer's machine BEFORE packaging. This is a read-only
+// shared credential, not a secret from users of the distributed application.
+const AI_SHARED_TOKEN = '18a45dd705ed45f28ad997b884d16380490aee6dca544ea6a8571a414e53f010';
+const AI_POLL_MS = 5 * 60 * 1000;
+const aiDateValid = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().slice(0,10)===x;
+const aiToday = () => new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tbilisi',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const aiConfigured = () => /^[a-f0-9]{64}$/i.test(AI_SHARED_TOKEN);
+const aiCacheFile = () => path.join(app.getPath('userData'),'ai-briefing-cache-v1.json');
+let aiState = {version:1, latestDate:null, dates:[], items:{}, nextBefore:null, lastNotified:null, lastRead:null, fetchedAt:null, serverDate:null, catchupAfter:null,catchupBefore:null};
+let aiReady, aiQueue = Promise.resolve(), aiSyncPending, aiLastAttempt=0, aiError='', aiBusy=false, aiTimer, aiListed=false;
+function aiSource(s) {
+    if (!s || typeof s.url!=='string' || s.url.length>8192) return null;
+    try { const u=new URL(s.url); if(u.protocol!=='https:' || u.username || u.password) return null; return {title:String(s.title||u.hostname).slice(0,200),url:u.href}; } catch(_) { return null; }
+}
+function aiNormalize(b) {
+    if (!b || b.schemaVersion!==1 || !aiDateValid(b.date) || b.timezone!=='Asia/Tbilisi' || b.language!=='ka' || !Number.isFinite(Date.parse(b.generatedAt))) throw new Error('Invalid briefing format');
+    const part=(p,withSources)=>{ if(!p||typeof p.text!=='string'||!p.text.trim()||p.text.length>60000) throw new Error('Invalid briefing text'); const out={text:p.text}; if(withSources)out.sources=(Array.isArray(p.sources)?p.sources:[]).slice(0,12).map(aiSource).filter(Boolean); return out; };
+    return {schemaVersion:1,date:b.date,generatedAt:new Date(b.generatedAt).toISOString(),timezone:b.timezone,language:'ka',gold:part(b.gold,true),nq:part(b.nq,true),summary:part(b.summary,false)};
+}
+function aiMergeDates(dates) { aiState.dates=[...new Set([...aiState.dates,...dates.filter(aiDateValid)])].sort().reverse(); }
+function aiStore(b) { const clean=aiNormalize(b); aiState.items[clean.date]=clean; aiMergeDates([clean.date]); return clean; }
+async function aiLoad() {
+    if(!aiReady) aiReady=(async()=>{try{
+        const raw=JSON.parse(await fs.readFile(aiCacheFile(),'utf8'));
+        if(raw.version!==1) return;
+        for(const b of Object.values(raw.items||{})){try{aiStore(b);}catch(_){}}
+        aiMergeDates(Array.isArray(raw.dates)?raw.dates:[]);
+        for(const k of ['latestDate','lastNotified','lastRead','serverDate','nextBefore','catchupAfter','catchupBefore']) if(aiDateValid(raw[k])) aiState[k]=raw[k];
+        if(!aiState.items[aiState.latestDate]) aiState.latestDate=Object.keys(aiState.items).sort().pop()||null;
+        if(Number.isFinite(raw.fetchedAt)) aiState.fetchedAt=raw.fetchedAt;
+    }catch(_){} })();
+    return aiReady;
+}
+async function aiSave(){const f=aiCacheFile();await fs.writeFile(f+'.tmp',JSON.stringify(aiState),'utf8');await fs.rename(f+'.tmp',f);}
+function aiSerial(fn){const p=aiQueue.then(async()=>{await aiLoad();return fn();});aiQueue=p.catch(()=>{});return p;}
+function aiSnapshot(){return {configured:aiConfigured(),latest:aiState.items[aiState.latestDate]||null,dates:aiState.dates,cachedDates:Object.keys(aiState.items),nextBefore:aiState.nextBefore,unread:!!aiState.latestDate&&(!aiState.lastRead||aiState.latestDate>aiState.lastRead),fetchedAt:aiState.fetchedAt,serverDate:aiToday(),error:aiError,busy:aiBusy};}
+function aiBroadcast(){if(mainWindow&&!mainWindow.isDestroyed())mainWindow.webContents.send('ai:state',aiSnapshot());}
+// Apps Script ContentService redirects POST results to a one-time Google-hosted
+// GET URL. Never forward the token or POST body to any redirect target.
+function aiRequest(action, extra={}) {
+    if(!aiConfigured())return Promise.reject(new Error('Shared Token is not configured.'));
+    const payload=JSON.stringify({userId:AI_USER_ID,token:AI_SHARED_TOKEN,action,...extra});
+    return new Promise((resolve,reject)=>{
+        let active,done=false;
+        const finish=(err,data)=>{if(done)return;done=true;clearTimeout(timer);if(err)reject(err);else resolve(data);};
+        const timer=setTimeout(()=>{finish(new Error('Briefing request timed out.'));active?.destroy();},30000);
+        function send(url,method,redirects){
+            if(done)return;
+            const headers={Accept:'application/json'};
+            if(method==='POST'){headers['Content-Type']='application/json';headers['Content-Length']=Buffer.byteLength(payload);}
+            active=https.request(url,{method,headers},res=>{
+                if([301,302,303,307,308].includes(res.statusCode)){
+                    res.resume();let target;try{target=new URL(res.headers.location,url);}catch(_){finish(new Error('Invalid API redirect.'));return;}
+                    if(redirects>=3||target.protocol!=='https:'||target.hostname!=='script.googleusercontent.com'||target.username||target.password||target.port){finish(new Error('Unexpected API redirect. Check deployment access.'));return;}
+                    send(target,'GET',redirects+1);return;
+                }
+                if(res.statusCode!==200){res.resume();finish(new Error('Briefing API HTTP '+res.statusCode));return;}
+                let size=0;const chunks=[];
+                res.on('data',c=>{size+=c.length;if(size>1024*1024){finish(new Error('Briefing response too large.'));res.destroy();return;}chunks.push(c);});
+                res.on('error',()=>finish(new Error('Briefing response interrupted.')));
+                res.on('aborted',()=>finish(new Error('Briefing response interrupted.')));
+                res.on('end',()=>{if(done)return;try{const r=JSON.parse(Buffer.concat(chunks).toString('utf8'));if(r.ok!==true)throw new Error(r.error==='UNAUTHORIZED'?'Shared Token rejected.':r.error==='NOT_FOUND'?'Briefing not found.':'Briefing API returned an error.');if(r.schemaVersion!==1)throw new Error('Unsupported API version.');finish(null,r);}catch(e){finish(e instanceof SyntaxError?new Error('Invalid API response.'):e);}});
+            });
+            active.on('error',()=>finish(new Error('Could not connect to briefing API.')));
+            active.end(method==='POST'?payload:undefined);
+        }
+        send(new URL(AI_ENDPOINT),'POST',0);
+    });
+}
+async function aiList(before,track=true){const r=await aiRequest('history',{limit:30,...(before?{before}:{})});if(!Array.isArray(r.dates)||r.dates.some(d=>!aiDateValid(d))||(r.nextBefore!==null&&!aiDateValid(r.nextBefore)))throw new Error('Invalid history response.');aiMergeDates(r.dates);if(track)aiState.nextBefore=r.nextBefore;return r;}
+function aiNotify(date){
+    if(!Notification.isSupported())return;
+    try{const n=new Notification({title:'BYOB Journal · AI',body:'New daily market briefing · '+date,icon:path.join(__dirname,'icon.ico')});n.on('click',()=>{if(mainWindow&&!mainWindow.isDestroyed()){if(mainWindow.isMinimized())mainWindow.restore();mainWindow.show();mainWindow.focus();mainWindow.webContents.send('ai:open');}});n.show();}catch(_){}
+}
+function aiSync(force=false){
+    if(aiSyncPending)return aiSyncPending;
+    aiSyncPending=aiSerial(async()=>{
+        if(!aiConfigured()){aiError='Shared Token is not configured.';aiBroadcast();return aiSnapshot();}
+        if(Date.now()-aiLastAttempt<60000)return aiSnapshot();
+        aiLastAttempt=Date.now();aiBusy=true;aiBroadcast();
+        try{
+            const old=aiState.latestDate;
+            const r=await aiRequest('latest');
+            if(r.briefing!==null){const b=aiStore(r.briefing);aiState.latestDate=b.date;}
+            // Preserve the last locally saved briefing when the server has no data.
+            aiState.fetchedAt=Date.now();aiState.serverDate=aiDateValid(r.serverDate)?r.serverDate:null;aiError='';
+            let notify=false;
+            if(aiState.latestDate&&r.briefing&&(!aiState.lastNotified||aiState.latestDate>aiState.lastNotified)){aiState.lastNotified=aiState.latestDate;notify=true;}
+            if(old&&aiState.latestDate>old&&!aiState.catchupAfter){aiState.catchupAfter=old;aiState.catchupBefore=null;}
+            await aiSave();if(notify)aiNotify(aiState.latestDate);aiBroadcast();
+            if(!aiListed||force||old!==aiState.latestDate){const first=await aiList();if(aiState.catchupAfter&&(!aiState.catchupBefore||old!==aiState.latestDate))aiState.catchupBefore=first.nextBefore;aiListed=true;await aiSave();}
+            // Download missed days in bounded batches; older archive entries are
+            // fetched on demand. First installation does not download all history.
+            if(aiState.catchupAfter){
+                const after=aiState.catchupAfter;
+                if(aiState.catchupBefore&&aiState.catchupBefore>after){const page=await aiList(aiState.catchupBefore,false);aiState.catchupBefore=page.nextBefore;}
+                const missing=aiState.dates.filter(d=>d>after&&!aiState.items[d]);
+                for(const date of missing.slice(0,3)){const item=await aiRequest('get',{date});if(!item.briefing||item.briefing.date!==date)throw new Error('Invalid archived briefing.');aiStore(item.briefing);await aiSave();}
+                if(missing.length<=3&&(!aiState.catchupBefore||aiState.catchupBefore<=after)){aiState.catchupAfter=null;aiState.catchupBefore=null;}
+                await aiSave();
+            }
+        }catch(e){aiError=String(e.message||'Briefing unavailable.').slice(0,160);}
+        finally{aiBusy=false;aiBroadcast();}
+        return aiSnapshot();
+    }).finally(()=>{aiSyncPending=null;});return aiSyncPending;
+}
+function aiSender(e){if(!mainWindow||mainWindow.isDestroyed()||e.sender!==mainWindow.webContents)throw new Error('Unauthorized AI request');}
+ipcMain.handle('ai:snapshot',async e=>{aiSender(e);await aiLoad();return aiSnapshot();});
+ipcMain.handle('ai:refresh',e=>{aiSender(e);return aiSync(true);});
+ipcMain.handle('ai:history',e=>{aiSender(e);return aiSerial(async()=>{try{if(aiState.nextBefore){await aiList(aiState.nextBefore);await aiSave();}aiError='';}catch(err){aiError=String(err.message||'History unavailable.').slice(0,160);}aiBroadcast();return aiSnapshot();});});
+ipcMain.handle('ai:get',(e,date)=>{aiSender(e);if(!aiDateValid(date))throw new Error('Invalid date');return aiSerial(async()=>{if(aiState.items[date])return aiState.items[date];const r=await aiRequest('get',{date});if(!r.briefing||r.briefing.date!==date)throw new Error('Invalid archived briefing.');const b=aiStore(r.briefing);await aiSave();aiBroadcast();return b;});});
+ipcMain.handle('ai:read',(e,date)=>{aiSender(e);return aiSerial(async()=>{if(date===aiState.latestDate&&(!aiState.lastRead||date>aiState.lastRead)){aiState.lastRead=date;try{await aiSave();}catch(_){}aiBroadcast();}return aiSnapshot();});});
+ipcMain.handle('ai:source',async(e,url)=>{aiSender(e);await aiLoad();const source=aiSource({url});if(!source||!Object.values(aiState.items).some(b=>[...b.gold.sources,...b.nq.sources].some(s=>s.url===source.url)))throw new Error('Invalid source URL');await shell.openExternal(source.url);});
+function aiStart(){if(!aiTimer){aiSync();aiTimer=setInterval(()=>aiSync(),AI_POLL_MS);aiTimer.unref?.();}}
+function aiStop(){if(aiTimer){clearInterval(aiTimer);aiTimer=null;}}
+
 // Window buttons (minimize / maximize / close) follow the app theme
 const WINDOW_THEMES = {
     navy:   { background: '#0F1117', overlay: '#131723', symbol: '#A8AFC0' },
@@ -447,8 +566,12 @@ function createWindow() {
 // ── App Lifecycle ────────────────────────────────────────────
 app.whenReady().then(() => {
     setupUpdater(() => mainWindow);
+    if(process.platform==='win32') app.setAppUserModelId('com.byob.journal');
     createWindow();
+    aiStart();
 });
+
+app.on('before-quit', aiStop);
 
 app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') {

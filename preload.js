@@ -44,6 +44,17 @@ contextBridge.exposeInMainWorld('byobWorkspace', {
 
 contextBridge.exposeInMainWorld('byobNews', { calendar: (force=false) => ipcRenderer.invoke('news:calendar', force===true) });
 
+contextBridge.exposeInMainWorld('byobAI', {
+    snapshot: () => ipcRenderer.invoke('ai:snapshot'),
+    refresh: () => ipcRenderer.invoke('ai:refresh'),
+    history: () => ipcRenderer.invoke('ai:history'),
+    get: date => ipcRenderer.invoke('ai:get', date),
+    markRead: date => ipcRenderer.invoke('ai:read', date),
+    openSource: url => ipcRenderer.invoke('ai:source', url),
+    onState: callback => ipcRenderer.on('ai:state', (_event, state) => callback(state)),
+    onOpen: callback => ipcRenderer.on('ai:open', () => callback())
+});
+
 contextBridge.exposeInMainWorld('byobTheme', {
     set: (name) => ipcRenderer.send('theme:set', name)
 });

@@ -1183,25 +1183,25 @@
         .workspace-view-tab[aria-selected="true"]:active { background: rgb(var(--accent-active)); transform: translateY(1px); }
         .workspace-view-tab:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
         /* Soft Outline — standard workspace tabs only; News retains Purple Glow. */
-        .workspace-view-tab:not(.workspace-view-tab--news) {
+        .workspace-view-tab:not(.workspace-view-tab--news):not(.workspace-view-tab--ai) {
             border: 1px solid transparent;
             transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .1s ease, color .2s ease;
         }
-        .workspace-view-tab:not(.workspace-view-tab--news)[aria-selected="false"] {
+        .workspace-view-tab:not(.workspace-view-tab--news):not(.workspace-view-tab--ai)[aria-selected="false"] {
             background: rgb(var(--f700));
             border-color: rgb(var(--s700) / .8);
             color: rgb(var(--s300));
         }
-        .workspace-view-tab:not(.workspace-view-tab--news)[aria-selected="false"]:hover {
+        .workspace-view-tab:not(.workspace-view-tab--news):not(.workspace-view-tab--ai)[aria-selected="false"]:hover {
             background: rgb(var(--f600));
             border-color: rgb(var(--accent) / .55);
             color: rgb(var(--white));
             box-shadow: 0 0 14px rgb(var(--accent) / .09);
         }
-        .workspace-view-tab:not(.workspace-view-tab--news)[aria-selected="true"] {
+        .workspace-view-tab:not(.workspace-view-tab--news):not(.workspace-view-tab--ai)[aria-selected="true"] {
             border-color: rgb(var(--accent));
         }
-        .workspace-view-tab:not(.workspace-view-tab--news) svg { flex-shrink: 0; }
+        .workspace-view-tab:not(.workspace-view-tab--news):not(.workspace-view-tab--ai) svg { flex-shrink: 0; }
         .workspace-view-tab--news {
             position: relative;
             color: #d8ccff;
@@ -1633,6 +1633,37 @@
         .news-empty{padding:36px 14px;text-align:center;color:rgb(var(--s400));}
         .news-toast{position:fixed;z-index:100;right:20px;bottom:20px;max-width:min(400px,90vw);background:rgb(var(--card));border:1px solid #f8717166;border-radius:12px;padding:14px 16px;box-shadow:0 10px 35px #0008;color:rgb(var(--s200));font-size:13px;}
         .news-toast strong{display:block;color:#f87171;margin-bottom:5px;}
+        /* AI — isolated Cyan Glow theme, Daily Briefing & History */
+        .workspace-view-tab--ai {position:relative;border:1px solid #367b91;background:linear-gradient(135deg,#15333e,#12242f);color:#67e8f9;box-shadow:0 0 12px #22d3ee0c;}
+        .workspace-view-tab--ai:hover {color:#cffafe;border-color:#67e8f9;box-shadow:0 0 18px #22d3ee24;}
+        .workspace-view-tab--ai[aria-selected="true"] {background:#22d3ee;color:#08232b;border-color:#67e8f9;box-shadow:0 6px 20px #22d3ee40;}
+        .workspace-view-tab--ai[aria-selected="true"]:hover {background:#67e8f9;box-shadow:0 6px 22px #22d3ee50;}
+        .workspace-view-tab--ai[aria-selected="true"]:active {background:#06b6d4;}
+        .workspace-view-tab--ai:focus-visible {outline-color:#22d3ee;}
+        #ai-unread {position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:#67e8f9;box-shadow:0 0 7px #22d3ee;}
+        .workspace-view-tab--ai[aria-selected="true"] #ai-unread {background:#083344;}
+        #workspace-ai-panel [hidden],#workspace-ai-panel[hidden],#ai-unread[hidden] {display:none!important;}
+        .ai-shell {--ai-cyan:#22d3ee;display:grid;gap:16px;color:rgb(var(--s200));font-family:Inter,'Segoe UI',system-ui,sans-serif;}
+        .ai-header,.ai-card,.ai-history {background:var(--bg-card);border:1px solid rgb(var(--line));border-radius:14px;min-width:0;}
+        .ai-header {padding:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+        .ai-logo {display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#22d3ee18;border:1px solid #22d3ee44;color:#67e8f9;flex-shrink:0;}
+        .ai-headtext {flex:1;min-width:150px;}.ai-headtext h2 {font-size:22px;line-height:1.3;color:#67e8f9;font-weight:800;margin:0;}.ai-muted {font-size:12px;line-height:1.5;color:rgb(var(--s400));}
+        .ai-controls {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}.ai-btn {display:inline-flex;gap:7px;align-items:center;justify-content:center;border:1px solid rgb(var(--s700));border-radius:8px;padding:9px 13px;background:rgb(var(--field));color:rgb(var(--s200));font-size:12px;font-weight:700;cursor:pointer;transition:border-color .2s,background .2s;}
+        .ai-btn:hover,.ai-btn[aria-pressed="true"] {background:#22d3ee14;color:#67e8f9;border-color:#22d3ee70;}.ai-btn:disabled {opacity:.5;cursor:default;}.ai-btn:focus-visible {outline:2px solid #22d3ee;outline-offset:2px;}
+        .ai-status {font-size:12px;color:rgb(var(--s400));line-height:1.6;padding:0 2px;overflow-wrap:anywhere;}.ai-status[data-error="true"]{color:#fbbf24;}
+        .ai-briefing-title {display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;}.ai-briefing-title h3 {font-size:18px;font-weight:800;color:rgb(var(--white));margin:0;}.ai-date {font-size:13px;font-weight:700;color:#67e8f9;}
+        .ai-assets {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;}
+        .ai-asset {--asset:#fbbf24;overflow:hidden;border-color:color-mix(in srgb,var(--asset) 32%,rgb(var(--line)));}.ai-asset--nq {--asset:#60a5fa;}
+        .ai-asset-head {padding:18px;background:color-mix(in srgb,var(--asset) 9%,rgb(var(--card)));border-bottom:1px solid color-mix(in srgb,var(--asset) 22%,rgb(var(--line)));display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+        .ai-asset-head h3 {font-size:22px;font-weight:800;color:var(--asset);margin:0;}.ai-asset-head .ai-muted {letter-spacing:.08em;font-weight:600;}
+        .ai-tone {display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1px solid rgb(var(--line));border-radius:8px;padding:8px 12px;background:rgb(var(--field));}.ai-tone strong {font-size:14px;font-weight:800;}.ai-tone[data-tone="bullish"] strong {color:#34d399;}.ai-tone[data-tone="bearish"] strong {color:#fb7185;}.ai-tone[data-tone="neutral"] strong,.ai-tone[data-tone="unknown"] strong {color:rgb(var(--s400));}
+        .ai-body {padding:18px;display:grid;gap:12px;min-width:0;}.ai-copy {font-size:15px;line-height:1.75;overflow-wrap:anywhere;color:rgb(var(--s200));}.ai-copy p {margin:0 0 9px;white-space:pre-wrap;}.ai-copy p:last-child{margin-bottom:0;}.ai-copy h4 {font-size:14px;font-weight:800;color:var(--asset,#67e8f9);margin:15px 0 8px;}.ai-copy h4:first-child{margin-top:0;}.ai-copy ul {list-style:disc;padding-left:20px;margin:0 0 10px;}.ai-copy li {margin:0 0 8px;white-space:pre-wrap;}.ai-copy li::marker {color:var(--asset,#67e8f9);}.ai-copy li strong {color:var(--asset,#67e8f9);font-weight:700;}
+        .ai-section-title {font-size:15px;font-weight:800;color:#67e8f9;display:flex;align-items:center;gap:9px;}.ai-summary {border-color:#22d3ee44;}.ai-summary .ai-copy li {list-style:none;border-left:3px solid #22d3ee70;padding:3px 0 3px 12px;margin-bottom:12px;}.ai-summary .ai-copy ul {padding-left:0;margin:0;}.ai-calendar .ai-section-title {color:#fbbf24;}
+        .ai-sources {padding:15px 18px;}.ai-sources summary {cursor:pointer;font-weight:700;font-size:13px;color:rgb(var(--s300));}.ai-sources summary::after {content:' ▾';color:#67e8f9;}.ai-source-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:12px;}.ai-source-list {display:flex;flex-direction:column;align-items:flex-start;gap:6px;}.ai-source-link {color:#67e8f9;font-size:13px;text-align:left;overflow-wrap:anywhere;background:transparent;border:0;cursor:pointer;}.ai-source-link:hover {text-decoration:underline;}
+        .ai-disclaimer {display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.6;color:rgb(var(--s400));border:1px solid rgb(var(--line));border-radius:9px;padding:11px 14px;background:rgb(var(--field));}.ai-disclaimer svg {flex-shrink:0;margin-top:2px;}.ai-empty {padding:28px;text-align:center;color:rgb(var(--s400));font-size:14px;line-height:1.6;background:var(--bg-card);border:1px dashed rgb(var(--line));border-radius:12px;}
+        .ai-history {padding:16px;display:grid;gap:12px;}.ai-history-head {display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;}.ai-history-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(144px,1fr));gap:8px;max-height:260px;overflow:auto;padding:2px;}.ai-history-date {display:flex;flex-direction:column;align-items:flex-start;gap:3px;}.ai-history-date[aria-pressed="true"]{border-color:#22d3ee;background:#22d3ee15;}.ai-history-date small {font-size:10px;font-weight:500;color:rgb(var(--s400));}
+        @media(max-width:1150px){.ai-assets{grid-template-columns:1fr;}.ai-source-grid{grid-template-columns:1fr;}}
+
     </style>
 </head>
 <body>
@@ -1777,6 +1808,7 @@
                     <button type="button" id="workspace-log-tab" class="workspace-view-tab" role="tab" aria-selected="false" aria-controls="workspace-log-panel" tabindex="-1"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6h1M3 12h1M3 18h1"/></svg>Log</button>
                     <button type="button" id="workspace-gallery-tab" class="workspace-view-tab" role="tab" aria-selected="false" aria-controls="workspace-gallery-panel" tabindex="-1"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>Gallery</button>
                     <button type="button" id="workspace-news-tab" class="workspace-view-tab workspace-view-tab--news" role="tab" aria-selected="false" aria-controls="workspace-news-panel" tabindex="-1"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5a2.5 2.5 0 0 1 2.5-2.5H19v13.5A2.5 2.5 0 0 1 16.5 20H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M8 8h8M8 11.5h8M8 15h5"/><path d="M19 4v13.5A2.5 2.5 0 0 1 16.5 20"/></svg>News</button>
+                    <button type="button" id="workspace-ai-tab" class="workspace-view-tab workspace-view-tab--ai" role="tab" aria-selected="false" aria-controls="workspace-ai-panel" tabindex="-1"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3ZM20 2v4M18 4h4"/></svg>AI<span id="ai-unread" hidden aria-label="Unread briefing"></span></button>
                 </div>
                 <button type="button" id="new-trade-btn" class="new-trade-btn no-drag">
                     <span class="new-trade-plus">+</span> New trade
@@ -1998,6 +2030,25 @@
                     <div class="news-status" id="news-status" role="status">Loading calendar…</div>
                     <div class="news-table-wrap"><table class="news-table"><thead><tr><th>Time</th><th>CCY</th><th>Event</th><th>Forecast</th><th>Previous</th></tr></thead><tbody id="news-rows"></tbody></table><div class="news-empty" id="news-empty" hidden></div></div>
                     <footer class="news-footer"><span class="news-muted">Source: Forex Factory · Weekly export · Times may change</span><div class="news-spacer"></div><span class="news-muted" id="news-updated">Not updated yet</span></footer>
+                </div>
+            </section>
+            <section id="workspace-ai-panel" role="tabpanel" aria-labelledby="workspace-ai-tab" hidden>
+                <div class="ai-shell">
+                    <header class="ai-header"><div class="ai-logo"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3ZM20 2v4M18 4h4"/></svg></div><div class="ai-headtext"><h2>AI</h2><p class="ai-muted">Market Intelligence · Google Gemini</p></div><div class="ai-controls"><button type="button" class="ai-btn" id="ai-daily" aria-pressed="true">Daily Briefing</button><button type="button" class="ai-btn" id="ai-history-toggle" aria-pressed="false">History</button><button type="button" class="ai-btn" id="ai-refresh"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 13-4l2 3M4 16l2 3a8 8 0 0 0 13-4"/></svg>Refresh</button></div></header>
+                    <div id="ai-status" class="ai-status" role="status" aria-live="polite">Loading briefing…</div>
+                    <div id="ai-history" class="ai-history" hidden><div class="ai-history-head"><div><h3 class="ai-section-title">Briefing History</h3><p class="ai-muted">Select a date · Saved briefings are available offline</p></div><button type="button" id="ai-more" class="ai-btn" hidden>Load older dates</button></div><div id="ai-history-grid" class="ai-history-grid"></div><div id="ai-history-empty" class="ai-muted" hidden>No archived dates available.</div></div>
+                    <div id="ai-empty" class="ai-empty">Loading briefing…</div>
+                    <div id="ai-content" class="ai-shell" hidden>
+                        <div class="ai-briefing-title"><div><h3>Morning Market Briefing</h3><div id="ai-generated" class="ai-muted"></div></div><div id="ai-date" class="ai-date"></div></div>
+                        <div class="ai-assets">
+                            <article class="ai-card ai-asset"><header class="ai-asset-head"><div><h3>GOLD</h3><p class="ai-muted">XAU / USD</p></div><div class="ai-tone" id="ai-gold-tone" data-tone="unknown"><span class="ai-muted">MARKET SENTIMENT</span><strong>—</strong></div></header><div class="ai-body"><div class="ai-copy" id="ai-gold"></div></div></article>
+                            <article class="ai-card ai-asset ai-asset--nq"><header class="ai-asset-head"><div><h3>NASDAQ</h3><p class="ai-muted">NQ FUTURES</p></div><div class="ai-tone" id="ai-nq-tone" data-tone="unknown"><span class="ai-muted">MARKET SENTIMENT</span><strong>—</strong></div></header><div class="ai-body"><div class="ai-copy" id="ai-nq"></div></div></article>
+                        </div>
+                        <article class="ai-card ai-body ai-calendar" id="ai-calendar-card" hidden><h3 class="ai-section-title">დღის ეკონომიკური მოვლენები <span class="ai-muted">· GE Time</span></h3><div class="ai-copy" id="ai-calendar"></div></article>
+                        <article class="ai-card ai-body ai-summary"><h3 class="ai-section-title">✦ AI SUMMARY</h3><div class="ai-copy" id="ai-summary"></div></article>
+                        <details class="ai-card ai-sources" id="ai-sources"><summary>წყაროები / Sources</summary><div class="ai-source-grid"><div class="ai-source-list" id="ai-gold-sources"></div><div class="ai-source-list" id="ai-nq-sources"></div></div></details>
+                    </div>
+                    <footer class="ai-disclaimer"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v1"/></svg><span>ინფორმაცია მოძიებული და შეჯამებულია ხელოვნური ინტელექტის მიერ, შესაძლოა შეიცავდეს უზუსტობებს და არ წარმოადგენს ფინანსურ რჩევას.</span></footer>
                 </div>
             </section>
             <div id="news-toast" class="news-toast" role="status" hidden><strong>High impact news alert</strong><span id="news-toast-text"></span> <button type="button" class="news-btn" id="news-toast-close" aria-label="Dismiss alert">×</button></div>
@@ -5272,6 +5323,33 @@
         newsBind();
 
 
+        /* AI Daily Briefing — safe text rendering, no injected Markdown HTML. */
+        const aiEl=id=>document.getElementById('ai-'+id);
+        let aiUI={latest:null,dates:[],cachedDates:[],configured:false,busy:false,unread:false,error:'',nextBefore:null};
+        let aiMode='daily',aiSelected=null,aiArchived=null,aiSelecting=false,aiSelectError='',aiSelectionSeq=0,aiRenderedKey='',aiDatesKey='',aiReadRequested=null;
+        const aiIsVisible=()=>!document.getElementById('workspace-ai-panel').hidden&&!document.getElementById('dashboard-container').classList.contains('hidden');
+        const aiGeTime=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tbilisi',dateStyle:'medium',timeStyle:'short'}).format(new Date(ms));
+        function aiText(tag,value){const el=document.createElement(tag);el.textContent=value;return el;}
+        function aiSections(text){const parts=[];let current={title:'',lines:[]};for(const raw of String(text||'').split(/\r?\n/)){const line=raw.trim();const heading=line.match(/^#{1,3}\s+(.+)$/);if(heading){if(current.title||current.lines.length)parts.push(current);current={title:heading[1].replace(/\*\*/g,''),lines:[]};}else if(line)current.lines.push(line);}if(current.title||current.lines.length)parts.push(current);return parts;}
+        function aiClean(s){return s.replace(/\*\*/g,'').replace(/\[\d+(?:,\s*\d+)*\]/g,'');}
+        function aiRenderLines(target,lines){let list=null;for(const raw of lines){const line=aiClean(raw);const match=line.match(/^[-*•]\s+(.+)$/);if(match){if(!list){list=document.createElement('ul');target.append(list);}const item=document.createElement('li'),value=match[1],lead=value.match(/^([^:]{1,65}):\s*(.+)$/);if(lead){item.append(aiText('strong',lead[1]+': '),document.createTextNode(lead[2]));}else item.textContent=value;list.append(item);}else{list=null;target.append(aiText('p',line));}}}
+        function aiTone(id,sections){const tone=sections.find(p=>p.title.includes('ტონი'));const value=aiClean(tone?.lines.join(' ')||'').trim();const kind=/^ბულური\b|^ბულური(?=[, .:–-]|$)|^bullish\b/i.test(value)?'bullish':/^ბეარიში(?=[, .:–-]|$)|^bearish\b/i.test(value)?'bearish':/^ნეიტრალური(?=[, .:–-]|$)|^neutral\b/i.test(value)?'neutral':'unknown';const node=aiEl(id+'-tone');node.dataset.tone=kind;node.querySelector('strong').textContent=kind==='unknown'?'Not specified':kind.toUpperCase();}
+        function aiAsset(id,text){const target=aiEl(id),sections=aiSections(text);target.replaceChildren();aiTone(id,sections);let cal=[];for(const s of sections){if(id==='nq'&&s.title.includes('კალენდარი')){cal.push(...s.lines);continue;}if(s.title)target.append(aiText('h4',s.title));aiRenderLines(target,s.lines);}return cal;}
+        function aiSources(id,sources){const target=aiEl(id+'-sources');target.replaceChildren(aiText('strong',id==='gold'?'GOLD':'NQ'));if(!sources.length)target.append(aiText('span','No sources supplied'));for(const s of sources){const b=aiText('button',s.title+' ↗');b.type='button';b.className='ai-source-link';b.title='Open source in browser';b.onclick=()=>window.byobAI.openSource(s.url).catch(()=>{aiEl('status').textContent='Could not open source.';});target.append(b);}}
+        function aiDisplay(b){aiEl('content').hidden=!b;aiEl('empty').hidden=!!b;if(!b){aiRenderedKey='';aiEl('empty').textContent=aiSelectError|| (aiSelecting?'Loading archived briefing…':aiUI.busy?'Loading briefing…':!aiUI.configured?'Shared Token is not configured. Contact the app developer.':aiUI.error?'Briefing unavailable. Try Refresh.':'No briefing available yet.');return;}const key=b.date+'|'+b.generatedAt;if(key===aiRenderedKey)return;aiRenderedKey=key;aiEl('date').textContent=b.date+(b.date!==aiUI.serverDate?' · Archived / latest available':' · Today');aiEl('generated').textContent='Generated: '+aiGeTime(b.generatedAt)+' · Tbilisi';aiAsset('gold',b.gold.text);const cal=aiAsset('nq',b.nq.text);aiEl('calendar-card').hidden=!cal.length;aiEl('calendar').replaceChildren();aiRenderLines(aiEl('calendar'),cal);aiEl('summary').replaceChildren();for(const s of aiSections(b.summary.text)){if(s.title)aiEl('summary').append(aiText('h4',s.title));aiRenderLines(aiEl('summary'),s.lines);}aiSources('gold',b.gold.sources);aiSources('nq',b.nq.sources);}
+        function aiRender(){
+            aiEl('unread').hidden=!aiUI.unread;aiEl('daily').setAttribute('aria-pressed',String(aiMode==='daily'));aiEl('history-toggle').setAttribute('aria-pressed',String(aiMode==='history'));aiEl('history').hidden=aiMode!=='history';aiEl('refresh').disabled=aiUI.busy;aiEl('refresh').lastChild.textContent=aiUI.busy?'Refreshing…':'Refresh';
+            const status=aiEl('status');status.dataset.error=String(!!aiUI.error||!!aiSelectError);status.textContent=aiSelectError|| (aiUI.error?(aiUI.latest?'Saved briefing · ':'')+aiUI.error:aiUI.busy?'Checking for new briefings…':aiUI.fetchedAt?'Last checked: '+aiGeTime(aiUI.fetchedAt)+' · Tbilisi':'Waiting for first sync…');
+            const latest=aiUI.latest;if(aiMode==='daily'&&latest&&aiUI.serverDate&&latest.date!==aiUI.serverDate&&!aiUI.error&&!aiUI.busy)status.textContent+=' · No briefing dated today; showing '+latest.date+'.';
+            if(aiMode==='history'){const key=JSON.stringify([aiUI.dates,aiUI.cachedDates,aiSelected]);if(key!==aiDatesKey){aiDatesKey=key;const grid=aiEl('history-grid');grid.replaceChildren();for(const date of aiUI.dates){const b=document.createElement('button');b.type='button';b.className='ai-btn ai-history-date';b.setAttribute('aria-pressed',String(date===aiSelected));b.append(aiText('span',date),aiText('small',aiUI.cachedDates.includes(date)?'Saved offline':'Online archive'));b.onclick=()=>aiChooseDate(date);grid.append(b);}}aiEl('history-empty').hidden=aiUI.dates.length>0;aiEl('more').hidden=!aiUI.nextBefore;}
+            const display=aiMode==='daily'?latest:aiArchived;aiDisplay(display);if(display)aiEl('date').textContent=display.date+(display.date===aiUI.serverDate?' · Today':' · Archived / latest available');
+            if(aiMode==='daily'&&aiIsVisible()&&latest&&aiUI.unread&&aiReadRequested!==latest.date){aiReadRequested=latest.date;window.byobAI?.markRead(latest.date).then(aiApply).catch(()=>{aiReadRequested=null;});}
+        }
+        function aiApply(state){if(state&&Array.isArray(state.dates)){aiUI=state;aiRender();}}
+        function aiSetMode(mode){aiMode=mode;aiSelectError='';aiSelectionSeq++;aiSelecting=false;if(mode==='history'&&!aiSelected&&aiUI.dates.length){aiChooseDate(aiUI.dates[0]);return;}if(mode==='history'&&aiSelected&&!aiArchived){aiChooseDate(aiSelected);return;}aiRender();}
+        async function aiChooseDate(date){const seq=++aiSelectionSeq;aiMode='history';aiSelected=date;aiArchived=null;aiSelecting=true;aiSelectError='';aiRender();try{if(!window.byobAI)throw new Error('Desktop app required.');const b=await window.byobAI.get(date);if(seq!==aiSelectionSeq)return;aiArchived=b;}catch(e){if(seq!==aiSelectionSeq)return;aiSelectError='Archived briefing unavailable. Connect to the internet and try again.';}finally{if(seq===aiSelectionSeq){aiSelecting=false;aiRender();}}}
+        function aiBind(){aiEl('daily').onclick=()=>aiSetMode('daily');aiEl('history-toggle').onclick=()=>aiSetMode('history');aiEl('refresh').onclick=async()=>{if(!window.byobAI)return;aiSelectError='';try{aiApply(await window.byobAI.refresh());}catch(_){aiSelectError='Could not refresh briefing.';aiRender();}};aiEl('more').onclick=async()=>{if(!window.byobAI)return;aiEl('more').disabled=true;try{aiApply(await window.byobAI.history());}catch(_){aiSelectError='Could not load older dates.';aiRender();}finally{aiEl('more').disabled=false;}};if(!window.byobAI){aiUI.error='AI requires the desktop app.';aiRender();return;}window.byobAI.onState(aiApply);window.byobAI.onOpen(()=>{if(document.getElementById('dashboard-container').classList.contains('hidden'))window._showDashboard?.();aiSetMode('daily');setWorkspaceView('ai');});window.byobAI.snapshot().then(aiApply).catch(()=>{aiUI.error='Could not load local briefing cache.';aiRender();});}
+
         function updateUI() {
             renderTopStats();
             renderCalendar();
@@ -5285,7 +5363,7 @@
 
         /* Workspace views: keep the same DOM, trade data and event bindings. */
         function setWorkspaceView(view) {
-            const views = ['overview','log','gallery','news'];
+            const views = ['overview','log','gallery','news','ai'];
             if (!views.includes(view)) return;
             views.forEach(name => {
                 const active = name === view;
@@ -5299,6 +5377,7 @@
                 renderLog();
             } else if (view === 'gallery') renderGallery();
             else if (view === 'news') newsRender();
+            else if (view === 'ai') aiRender();
             else {
                 requestAnimationFrame(() => {
                     if (!document.getElementById('workspace-overview-panel').hidden && !document.getElementById('dashboard-container').classList.contains('hidden') && timelineChart) {
@@ -5308,7 +5387,7 @@
             }
         }
         window._setWorkspaceView = setWorkspaceView;
-        ['overview', 'log', 'gallery', 'news'].forEach((view, i, views) => {
+        ['overview', 'log', 'gallery', 'news', 'ai'].forEach((view, i, views) => {
             const tab = document.getElementById('workspace-' + view + '-tab');
             tab.addEventListener('click', () => setWorkspaceView(view));
             tab.addEventListener('keydown', event => {
@@ -5409,6 +5488,7 @@
         initCalendar();
         initLogMonth();
         updateUI();
+        aiBind();
 
     })();
     </script>
