@@ -1,0 +1,48 @@
+
+.workspace-view-tab--review{color:#e5b94f!important;border-color:#806638!important;background:rgba(229,185,79,.08)!important}.workspace-view-tab--review[aria-selected=true]{background:#e5b94f!important;color:#241a08!important;box-shadow:0 0 16px #e5b94340}
+#workspace-review-panel[hidden],#workspace-review-panel [hidden]{display:none!important}
+#workspace-review-panel{--rv-bg:rgb(var(--f950));--rv-card:rgb(var(--f900));--rv-border:rgb(var(--s700)/.65);--rv-text:rgb(var(--white));--rv-muted:rgb(var(--s400));--rv-gold:#e5b94f;color:var(--rv-text);font-size:14px}
+.rv-header,.rv-row,.rv-tools,.rv-cardtop,.rv-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rv-header{justify-content:space-between;margin:8px 0 22px}.rv-header h2{font-size:25px;font-weight:800}.rv-muted{color:var(--rv-muted);font-size:12px}.rv-grow{flex:1;min-width:0}.rv-btn,.rv-input{border:1px solid var(--rv-border);border-radius:8px;padding:9px 13px;background:var(--rv-card);color:var(--rv-text);font-size:13px}.rv-btn:hover,.rv-btn:focus-visible{border-color:var(--rv-gold)}.rv-btn:disabled{opacity:.35;cursor:not-allowed}.rv-primary{background:#22c97a;color:#071a12;font-weight:800;border-color:#22c97a}.rv-active{color:var(--rv-gold);border-color:#947332;background:#e5b94f16}.rv-danger{color:#f87171}.rv-week{background:var(--rv-card);border:1px solid var(--rv-border);border-radius:13px;padding:16px;margin-bottom:16px}.rv-week h3{font-size:17px;font-weight:800}.rv-weekno{font-size:11px;color:var(--rv-gold);font-weight:800;letter-spacing:1px}.rv-progress{width:100px;height:5px;border-radius:8px;background:var(--rv-border);overflow:hidden}.rv-progress span{display:block;background:var(--rv-gold);height:100%}.rv-board{display:grid;grid-template-columns:minmax(210px,1.5fr) repeat(5,minmax(142px,1fr));gap:12px;overflow-x:auto;padding:12px 0 4px}.rv-card{display:flex;flex-direction:column;text-align:left;border:1px solid var(--rv-border);border-radius:10px;overflow:hidden;background:var(--rv-bg);min-width:0;min-height:240px}.rv-card:hover{border-color:var(--rv-gold);box-shadow:0 0 14px #e5b94f18}.rv-card.weekly{border-color:#806638;background:#e5b94f09}.rv-card.empty:not(.weekly){border-style:dashed}.rv-cardtop{padding:12px;justify-content:space-between}.rv-cardtop strong{font-size:13px}.rv-card.weekly strong{color:var(--rv-gold)}.rv-preview{width:100%;height:145px;object-fit:contain;background:#090d14;display:block}.rv-placeholder{height:145px;display:grid;place-content:center;text-align:center;background:var(--rv-bg);color:var(--rv-muted);gap:6px}.rv-plus{font-size:30px;line-height:1}.rv-footer{padding:10px 12px;font-size:11px;color:var(--rv-muted);margin-top:auto}.rv-tag{font-size:10px;font-weight:700;letter-spacing:.2px}.rv-editor{background:var(--rv-card);padding:18px;border:1px solid var(--rv-border);border-radius:12px}.rv-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.rv-tabs .rv-btn{flex:1;min-width:95px}.rv-block{border:1px solid var(--rv-border);border-radius:10px;margin:12px 0;overflow:hidden;background:var(--rv-bg)}.rv-block img{display:block;max-width:100%;max-height:68vh;margin:auto;object-fit:contain;cursor:zoom-in}.rv-block .rv-tools{padding:10px;justify-content:flex-end}.rv-text{display:block;width:100%;background:var(--rv-bg);border:1px solid var(--rv-border);border-radius:8px;padding:12px;color:var(--rv-text);min-height:110px;resize:vertical}.rv-drop{border:1px dashed var(--rv-border);border-radius:10px;text-align:center;padding:28px;margin:14px 0;color:var(--rv-muted)}.rv-drop.over{border-color:var(--rv-gold);background:#e5b94f12}.rv-status{min-height:20px;font-size:12px;color:var(--rv-muted)}.rv-link{border:1px solid #806638;border-radius:9px;padding:12px;margin:12px 0}.rv-overlay{position:fixed;inset:0;z-index:99999;background:#05070bf5;display:flex;flex-direction:column;padding:18px;gap:12px}.rv-compare{display:flex;flex:1;min-height:0;gap:12px;overflow:auto}.rv-compare>div{flex:1;min-width:0;display:flex;flex-direction:column;overflow:auto;border:1px solid #394555;border-radius:8px;padding:8px}.rv-compare img{max-width:none;transform-origin:top left;object-fit:contain;cursor:grab;align-self:flex-start}.rv-empty{padding:42px;text-align:center;border:1px dashed var(--rv-border);border-radius:12px;color:var(--rv-muted)}.rv-history{padding:12px;border:1px solid var(--rv-border);border-radius:8px;margin:12px 0}.rv-rating[data-v=Correct]{color:#22c97a}.rv-rating[data-v=Partial]{color:#e5b94f}.rv-rating[data-v=Incorrect]{color:#f87171}.rv-rating[data-v=Pending]{color:var(--rv-muted)}
+
+#dashboard-container:has(#workspace-review-panel:not([hidden])) #top-stats{display:none!important}
+
+/* Simple Review editor only. Weekly Board styling is unchanged. */
+#workspace-review-panel .rv-asset-tabs .rv-btn{flex:0 1 auto;min-width:92px}
+#workspace-review-panel .rv-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 20px;align-items:stretch}
+#workspace-review-panel .rv-chart-card{margin:0;min-width:0;display:flex;flex-direction:column;padding:10px;gap:10px}
+#workspace-review-panel .rv-chart-title{width:100%;min-width:0;box-sizing:border-box;background:var(--rv-card)}
+#workspace-review-panel .rv-chart-image{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#090d14;border-radius:6px;max-height:none}
+#workspace-review-panel .rv-chart-card .rv-tools{margin-top:auto;padding:0;gap:5px;justify-content:flex-start}
+#workspace-review-panel .rv-chart-card .rv-btn{font-size:12px;padding:6px 8px}
+#workspace-review-panel .rv-grid-drop{margin:0;min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;box-sizing:border-box}
+#workspace-review-panel .rv-notes-label{display:block;color:var(--rv-muted);font-size:12px;font-weight:700;letter-spacing:.5px;margin:10px 0}
+#workspace-review-panel .rv-savebar{justify-content:flex-end;margin-top:14px}
+#workspace-review-panel .rv-compare-list{display:flex;flex-direction:column;gap:8px}
+#workspace-review-panel .rv-compare-list label{padding:9px;border:1px solid #394555;border-radius:8px;cursor:pointer}
+@media(max-width:700px){#workspace-review-panel .rv-chart-grid{grid-template-columns:1fr}}
+
+/* Keep the Weekly Board placeholder centered across the entire card. */
+#workspace-review-panel .rv-board .rv-card > .rv-placeholder {
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* In-app Add Asset dialog (Electron does not implement window.prompt). */
+#workspace-review-panel .rv-asset-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:22px;border:1px solid var(--rv-border);border-radius:14px;background:var(--rv-card);color:var(--rv-text);box-shadow:0 18px 70px #0009;overflow:auto}
+#workspace-review-panel .rv-asset-dialog::backdrop{background:rgba(0,0,0,.65)}
+#workspace-review-panel .rv-asset-form{display:flex;flex-direction:column;gap:12px;margin:0}
+#workspace-review-panel .rv-asset-form h3{font-size:18px;font-weight:800;color:var(--rv-gold)}
+#workspace-review-panel .rv-asset-form .rv-notes-label{margin:0}
+#workspace-review-panel .rv-asset-symbol{width:100%;box-sizing:border-box;min-width:0;outline:none;background:var(--rv-bg)}
+#workspace-review-panel .rv-asset-symbol:focus{border-color:var(--rv-gold)}
+#workspace-review-panel .rv-asset-symbol[aria-invalid=true]{border-color:#f87171}
+#workspace-review-panel .rv-asset-hint{min-height:18px}
+#workspace-review-panel .rv-asset-hint.rv-danger{color:#f87171}
+#workspace-review-panel .rv-asset-dialog-actions{justify-content:flex-end}

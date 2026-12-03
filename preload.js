@@ -70,3 +70,10 @@ window.addEventListener('DOMContentLoaded', () => {
     // Desktop environment flag
     document.body.setAttribute('data-platform', process.platform);
 });
+contextBridge.exposeInMainWorld('byobReview', {
+ load:()=>ipcRenderer.invoke('review:load'),save:data=>ipcRenderer.invoke('review:save',data),
+ addImage:data=>ipcRenderer.invoke('review:image-add',data),imageUrl:(id,small)=>ipcRenderer.invoke('review:image-url',id,small),
+ copyImage:id=>ipcRenderer.invoke('review:copy-image',id),backup:()=>ipcRenderer.invoke('review:backup'),restore:()=>ipcRenderer.invoke('review:restore')
+});
+
+contextBridge.exposeInMainWorld('byobModules',{setServices: state=>ipcRenderer.invoke('modules:set-services',{news:state?.news===true,ai:state?.ai===true})});

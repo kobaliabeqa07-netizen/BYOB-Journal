@@ -1,6 +1,6 @@
 {
   "name": "byob-journal",
-  "version": "1.8.0",
+  "version": "2.0.0",
   "description": "BYOB Journal — Be Your Own Boss. A premium ICT trading journal desktop application.",
   "author": "BYOB Journal",
   "license": "MIT",
@@ -21,7 +21,12 @@
     "icon": "icon.ico",
     "win": {
       "target": [
-        { "target": "nsis", "arch": ["x64"] }
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
       "icon": "icon.ico"
     },
@@ -42,7 +47,10 @@
       "icon.ico",
       "logo.png",
       "updater.js",
-      "update-ui.js"
+      "update-ui.js",
+      "review.js",
+      "review.css",
+      "review-main.js"
     ],
     "publish": [
       {

@@ -1665,6 +1665,25 @@
         @media(max-width:1150px){.ai-assets{grid-template-columns:1fr;}.ai-source-grid{grid-template-columns:1fr;}}
 
     </style>
+<link rel="stylesheet" href="review.css">
+<style>
+/* Module controls, independent of existing tab styles. */
+.workspace-view-tabs{flex-wrap:wrap;overflow:visible}
+.workspace-view-tab[hidden],.module-control-wrap[hidden]{display:none!important}
+.module-control-wrap{position:relative;display:inline-flex;flex:none;align-items:center;z-index:4}
+.module-control{font:inherit;cursor:pointer;color:rgb(var(--s300));background:rgb(var(--f700));border:1px solid rgb(var(--s700) / .8);border-radius:8px;padding:6px 10px;min-height:32px;line-height:1.2;white-space:nowrap}
+.module-control-wrap>.module-control{font-size:20px;font-weight:600;min-width:34px;padding:4px 9px}
+.module-control:hover,.module-control:focus-visible{color:rgb(var(--accent));border-color:rgb(var(--accent) / .7);outline:none}
+.module-menu{position:absolute;z-index:200;top:calc(100% + 7px);right:0;min-width:165px;display:flex;flex-direction:column;gap:4px;padding:6px;border:1px solid rgb(var(--s700));border-radius:10px;background:rgb(var(--card));box-shadow:0 10px 28px #0008}
+.workspace-view-tabs .module-menu{left:0;right:auto}
+/* Raise only the navigation stacking context while Add Section is open. */
+#dashboard-container > .fade-up:has(> .workspace-view-tabs .module-menu){position:relative;z-index:1}
+.module-menu>.module-control{text-align:left;font-size:13px;font-weight:600;border:0;background:transparent}
+.module-menu>.module-control:hover{background:rgb(var(--f700))}
+.module-menu>.module-danger{color:#f87171}
+.gallery-head>.module-control-wrap{margin-left:8px}
+
+</style>
 </head>
 <body>
 
@@ -1806,9 +1825,10 @@
                 <div class="workspace-view-tabs no-drag" role="tablist" aria-label="Workspace views">
                     <button type="button" id="workspace-overview-tab" class="workspace-view-tab" role="tab" aria-selected="true" aria-controls="workspace-overview-panel"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.3"/><rect x="14" y="3" width="7" height="5" rx="1.3"/><rect x="14" y="12" width="7" height="9" rx="1.3"/><rect x="3" y="16" width="7" height="5" rx="1.3"/></svg>Overview</button>
                     <button type="button" id="workspace-log-tab" class="workspace-view-tab" role="tab" aria-selected="false" aria-controls="workspace-log-panel" tabindex="-1"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6h1M3 12h1M3 18h1"/></svg>Log</button>
-                    <button type="button" id="workspace-gallery-tab" class="workspace-view-tab" role="tab" aria-selected="false" aria-controls="workspace-gallery-panel" tabindex="-1"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>Gallery</button>
-                    <button type="button" id="workspace-news-tab" class="workspace-view-tab workspace-view-tab--news" role="tab" aria-selected="false" aria-controls="workspace-news-panel" tabindex="-1"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5a2.5 2.5 0 0 1 2.5-2.5H19v13.5A2.5 2.5 0 0 1 16.5 20H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M8 8h8M8 11.5h8M8 15h5"/><path d="M19 4v13.5A2.5 2.5 0 0 1 16.5 20"/></svg>News</button>
-                    <button type="button" id="workspace-ai-tab" class="workspace-view-tab workspace-view-tab--ai" role="tab" aria-selected="false" aria-controls="workspace-ai-panel" tabindex="-1"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3ZM20 2v4M18 4h4"/></svg>AI<span id="ai-unread" hidden aria-label="Unread briefing"></span></button>
+                    <button type="button" id="workspace-gallery-tab" hidden class="workspace-view-tab" role="tab" aria-selected="false" aria-controls="workspace-gallery-panel" tabindex="-1"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>Gallery</button>
+                    <button type="button" id="workspace-news-tab" hidden class="workspace-view-tab workspace-view-tab--news" role="tab" aria-selected="false" aria-controls="workspace-news-panel" tabindex="-1"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5a2.5 2.5 0 0 1 2.5-2.5H19v13.5A2.5 2.5 0 0 1 16.5 20H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M8 8h8M8 11.5h8M8 15h5"/><path d="M19 4v13.5A2.5 2.5 0 0 1 16.5 20"/></svg>News</button>
+                    <button type="button" id="workspace-ai-tab" hidden class="workspace-view-tab workspace-view-tab--ai" role="tab" aria-selected="false" aria-controls="workspace-ai-panel" tabindex="-1"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3ZM20 2v4M18 4h4"/></svg>AI<span id="ai-unread" hidden aria-label="Unread briefing"></span></button>
+                    <button type="button" id="workspace-review-tab" hidden class="workspace-view-tab workspace-view-tab--review" role="tab" aria-selected="false" aria-controls="workspace-review-panel" tabindex="-1"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Review</button>
                 </div>
                 <button type="button" id="new-trade-btn" class="new-trade-btn no-drag">
                     <span class="new-trade-plus">+</span> New trade
@@ -2032,6 +2052,7 @@
                     <footer class="news-footer"><span class="news-muted">Source: Forex Factory · Weekly export · Times may change</span><div class="news-spacer"></div><span class="news-muted" id="news-updated">Not updated yet</span></footer>
                 </div>
             </section>
+            <section id="workspace-review-panel" role="tabpanel" aria-labelledby="workspace-review-tab" hidden></section>
             <section id="workspace-ai-panel" role="tabpanel" aria-labelledby="workspace-ai-tab" hidden>
                 <div class="ai-shell">
                     <header class="ai-header"><div class="ai-logo"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3ZM20 2v4M18 4h4"/></svg></div><div class="ai-headtext"><h2>AI</h2><p class="ai-muted">Market Intelligence · Google Gemini</p></div><div class="ai-controls"><button type="button" class="ai-btn" id="ai-daily" aria-pressed="true">Daily Briefing</button><button type="button" class="ai-btn" id="ai-history-toggle" aria-pressed="false">History</button><button type="button" class="ai-btn" id="ai-refresh"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 13-4l2 3M4 16l2 3a8 8 0 0 0 13-4"/></svg>Refresh</button></div></header>
@@ -2410,7 +2431,7 @@
             } catch (_) { workspaces = []; }
 
             if (workspaces.length === 0) {
-                workspaces.push({ id: wsUid(), name: 'Default', createdAt: new Date().toISOString() });
+                workspaces.push({ id: wsUid(), name: 'Default', createdAt: new Date().toISOString(), modules: localStorage.getItem(LEGACY_KEY) ? ['gallery','news','ai','review'] : [] });
                 saveWsList();
                 migrateLegacy();
             }
@@ -2427,6 +2448,8 @@
                 localStorage.setItem(WS_ACTIVE_KEY, activeWorkspaceId);
             }
 
+            workspaces.forEach(ws=>{if(!Array.isArray(ws.modules))ws.modules=['gallery','news','ai','review'];});
+            saveWsList();
             window._activeStorageKey = tradesKey(activeWorkspaceId);
 
             var sidebar = document.getElementById('sidebar');
@@ -2463,6 +2486,7 @@
             localStorage.setItem(WS_ACTIVE_KEY, id);
             window._activeStorageKey = tradesKey(id);
 
+            if (window._syncWorkspaceModules) window._syncWorkspaceModules();
             if (window._setStorageKey) window._setStorageKey(tradesKey(id));
             if (window._reloadAndUpdate) window._reloadAndUpdate();
 
@@ -2476,7 +2500,7 @@
             if (isCreatingWorkspace) return;
             isCreatingWorkspace = true;
 
-            var ws = { id: wsUid(), name: nextWorkspaceName(), createdAt: new Date().toISOString() };
+            var ws = { id: wsUid(), name: nextWorkspaceName(), createdAt: new Date().toISOString(), modules: [] };
 
             if (window.byobWorkspace && typeof window.byobWorkspace.createFolder === 'function') {
                 try {
@@ -2566,7 +2590,7 @@
             saveWsList();
 
             if (activeWorkspaceId === id) switchWorkspace(workspaces[0].id);
-            else renderSidebar();
+            else {renderSidebar();window._syncWorkspaceModules?.();}
         }
 
         function toggleSidebar() {
@@ -2609,6 +2633,7 @@
             return workspaces.find(function(w) { return w.id === activeWorkspaceId; });
         };
         window._getWorkspaces = function() { return workspaces; };
+        window._setWorkspaceModules = function(id,modules){const ws=workspaces.find(w=>w.id===id);if(!ws)throw Error('Workspace not found');const old=ws.modules;ws.modules=[...new Set(modules.filter(x=>['gallery','news','ai','review'].includes(x)))];try{saveWsList();}catch(e){ws.modules=old;throw e;}};
 
         init();
 
@@ -5297,12 +5322,14 @@
             newsEl('updated').textContent=newsData.fetchedAt?'Last updated: '+new Intl.DateTimeFormat('en-US',{timeZone:newsPrefs.zone,month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(newsData.fetchedAt):'Not updated yet';
             newsLastRenderDay=today;newsTick();
         }
+        let newsModuleRunning=false,newsModuleEpoch=0,newsMinuteTimer=null,newsSecondTimer=null;
         async function newsRefresh(force=false){
-            if(newsBusy)return;
+            if(!newsModuleRunning||newsBusy)return;const epoch=newsModuleEpoch;
             newsAttemptDay=newsDateKey(Date.now(),newsZones[0]);newsBusy=true;newsEl('refresh').disabled=true;newsEl('status').textContent='Updating weekly calendar…';
-            try{if(!window.byobNews)throw new Error('Calendar requires the desktop app.');const r=await window.byobNews.calendar(force);if(!r||!Array.isArray(r.events))throw new Error('Invalid calendar response.');newsData=r;}catch(e){newsData={...newsData,error:String(e.message||e),cooldown:false};}finally{newsBusy=false;newsEl('refresh').disabled=false;newsRender();}
+            try{if(!window.byobNews)throw new Error('Calendar requires the desktop app.');const r=await window.byobNews.calendar(force);if(!r||!Array.isArray(r.events))throw new Error('Invalid calendar response.');if(epoch===newsModuleEpoch)newsData=r;}catch(e){if(epoch===newsModuleEpoch)newsData={...newsData,error:String(e.message||e),cooldown:false};}finally{newsBusy=false;newsEl('refresh').disabled=false;if(newsModuleRunning){if(epoch===newsModuleEpoch)newsRender();else newsRefresh();}}
         }
         function newsTick(){
+            if(!newsModuleRunning)return;
             const now=Date.now();const fresh=newsFresh();const future=newsData.events.filter(e=>e.impact==='High'&&newsSelected(e)&&Date.parse(e.date)>now);
             const e=future[0];newsEl('next').hidden=!e||!fresh;
             if(e&&fresh){const ms=Date.parse(e.date);newsEl('next-title').textContent=e.title;newsEl('next-meta').textContent=e.country+' · '+newsDateKey(ms)+' · '+newsTime(ms);const s=Math.ceil((ms-now)/1000);newsEl('countdown').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');}
@@ -5316,9 +5343,10 @@
             newsEl('currency-toggle').onclick=()=>{const hidden=newsEl('currencies').hidden;newsEl('currencies').hidden=!hidden;newsEl('currency-toggle').setAttribute('aria-expanded',String(hidden));};
             document.addEventListener('click',e=>{if(!e.target.closest('.news-currency-wrap'))closeCurrencies();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCurrencies();});
             newsEl('zone').onclick=()=>{newsPrefs.zone=newsPrefs.zone===newsZones[0]?newsZones[1]:newsZones[0];newsSave();};newsEl('alert').onclick=()=>{newsPrefs.alerts=!newsPrefs.alerts;if(!newsPrefs.alerts)newsEl('toast').hidden=true;newsSave();};newsEl('alert-lead').onclick=()=>{newsPrefs.lead=newsLeads[(newsLeads.indexOf(newsPrefs.lead)+1)%newsLeads.length];newsSave();};newsEl('toast-close').onclick=()=>newsEl('toast').hidden=true;newsEl('refresh').onclick=()=>newsRefresh(true);
-            newsSyncControls();newsRefresh();
-            setInterval(()=>{if(newsAttemptDay!==newsDateKey(Date.now(),newsZones[0]))newsRefresh();if(newsLastRenderDay!==newsDateKey(Date.now()))newsRender();},60000);
-            setInterval(newsTick,1000);
+            newsSyncControls();
+        }
+        function startNewsModule(){if(newsModuleRunning)return;newsModuleRunning=true;newsModuleEpoch++;newsAttemptDay='';newsRefresh();newsMinuteTimer=setInterval(()=>{if(newsAttemptDay!==newsDateKey(Date.now(),newsZones[0]))newsRefresh();if(newsLastRenderDay!==newsDateKey(Date.now()))newsRender();},60000);newsSecondTimer=setInterval(newsTick,1000);}
+        function stopNewsModule(){if(!newsModuleRunning)return;newsModuleRunning=false;newsModuleEpoch++;clearInterval(newsMinuteTimer);clearInterval(newsSecondTimer);clearTimeout(newsToastTimer);newsEl('toast').hidden=true;
         }
         newsBind();
 
@@ -5345,10 +5373,10 @@
             const display=aiMode==='daily'?latest:aiArchived;aiDisplay(display);if(display)aiEl('date').textContent=display.date+(display.date===aiUI.serverDate?' · Today':' · Archived / latest available');
             if(aiMode==='daily'&&aiIsVisible()&&latest&&aiUI.unread&&aiReadRequested!==latest.date){aiReadRequested=latest.date;window.byobAI?.markRead(latest.date).then(aiApply).catch(()=>{aiReadRequested=null;});}
         }
-        function aiApply(state){if(state&&Array.isArray(state.dates)){aiUI=state;aiRender();}}
+        function aiApply(state){if(enabledAnywhere('ai')&&state&&Array.isArray(state.dates)){aiUI=state;aiRender();}}
         function aiSetMode(mode){aiMode=mode;aiSelectError='';aiSelectionSeq++;aiSelecting=false;if(mode==='history'&&!aiSelected&&aiUI.dates.length){aiChooseDate(aiUI.dates[0]);return;}if(mode==='history'&&aiSelected&&!aiArchived){aiChooseDate(aiSelected);return;}aiRender();}
         async function aiChooseDate(date){const seq=++aiSelectionSeq;aiMode='history';aiSelected=date;aiArchived=null;aiSelecting=true;aiSelectError='';aiRender();try{if(!window.byobAI)throw new Error('Desktop app required.');const b=await window.byobAI.get(date);if(seq!==aiSelectionSeq)return;aiArchived=b;}catch(e){if(seq!==aiSelectionSeq)return;aiSelectError='Archived briefing unavailable. Connect to the internet and try again.';}finally{if(seq===aiSelectionSeq){aiSelecting=false;aiRender();}}}
-        function aiBind(){aiEl('daily').onclick=()=>aiSetMode('daily');aiEl('history-toggle').onclick=()=>aiSetMode('history');aiEl('refresh').onclick=async()=>{if(!window.byobAI)return;aiSelectError='';try{aiApply(await window.byobAI.refresh());}catch(_){aiSelectError='Could not refresh briefing.';aiRender();}};aiEl('more').onclick=async()=>{if(!window.byobAI)return;aiEl('more').disabled=true;try{aiApply(await window.byobAI.history());}catch(_){aiSelectError='Could not load older dates.';aiRender();}finally{aiEl('more').disabled=false;}};if(!window.byobAI){aiUI.error='AI requires the desktop app.';aiRender();return;}window.byobAI.onState(aiApply);window.byobAI.onOpen(()=>{if(document.getElementById('dashboard-container').classList.contains('hidden'))window._showDashboard?.();aiSetMode('daily');setWorkspaceView('ai');});window.byobAI.snapshot().then(aiApply).catch(()=>{aiUI.error='Could not load local briefing cache.';aiRender();});}
+        function aiBind(){aiEl('daily').onclick=()=>aiSetMode('daily');aiEl('history-toggle').onclick=()=>aiSetMode('history');aiEl('refresh').onclick=async()=>{if(!window.byobAI)return;aiSelectError='';try{aiApply(await window.byobAI.refresh());}catch(_){aiSelectError='Could not refresh briefing.';aiRender();}};aiEl('more').onclick=async()=>{if(!window.byobAI)return;aiEl('more').disabled=true;try{aiApply(await window.byobAI.history());}catch(_){aiSelectError='Could not load older dates.';aiRender();}finally{aiEl('more').disabled=false;}};if(!window.byobAI){aiUI.error='AI requires the desktop app.';aiRender();return;}window.byobAI.onState(aiApply);window.byobAI.onOpen(()=>{if(!enabledAnywhere('ai'))return;if(!enabledHere('ai')){const target=window._getWorkspaces().find(ws=>moduleList(ws).includes('ai'));if(target)window._wsSwitch(target.id);}if(document.getElementById('dashboard-container').classList.contains('hidden'))window._showDashboard?.();aiSetMode('daily');setWorkspaceView('ai');});}
 
         function updateUI() {
             renderTopStats();
@@ -5361,10 +5389,50 @@
             if (window._wsRenderSidebar) window._wsRenderSidebar();
         }
 
+        /* Per-workspace optional navigation. Data ownership remains unchanged. */
+        const moduleNames = {gallery:'Gallery',news:'News',ai:'Briefing',review:'Review'};
+        const moduleIds = Object.keys(moduleNames);
+        const moduleList = ws => Array.isArray(ws?.modules) ? moduleIds.filter(id=>ws.modules.includes(id)) : [];
+        const enabledHere = id => !moduleIds.includes(id) || moduleList(window._getActiveWorkspace()).includes(id);
+        const enabledAnywhere = id => window._getWorkspaces().some(ws=>moduleList(ws).includes(id));
+        const moduleTabs = document.querySelector('.workspace-view-tabs');
+        const moduleButton = (text, label, fn) => {const b=document.createElement('button');b.type='button';b.className='module-control';b.textContent=text;b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
+        let openModuleMenu=null;
+        function closeModuleMenu(){if(openModuleMenu){openModuleMenu.menu.remove();openModuleMenu.button.setAttribute('aria-expanded','false');openModuleMenu=null;}}
+        function showModuleMenu(button,items){const wasOpen=openModuleMenu?.button===button;closeModuleMenu();if(wasOpen)return;const menu=document.createElement('div');menu.className='module-menu';menu.setAttribute('role','group');for(const item of items){const b=moduleButton(item.label,item.label,()=>{closeModuleMenu();item.action();});if(item.danger)b.classList.add('module-danger');menu.append(b);}button.parentElement.append(menu);button.setAttribute('aria-expanded','true');openModuleMenu={button,menu};menu.querySelector('button')?.focus();}
+        function moduleControl(text,label,fn){const wrap=document.createElement('div');wrap.className='module-control-wrap no-drag';const b=moduleButton(text,label,()=>fn(b));b.setAttribute('aria-expanded','false');wrap.append(b);return wrap;}
+        const moduleAdd=moduleControl('+','Add Section',b=>showModuleMenu(b,moduleIds.filter(id=>!enabledHere(id)).map(id=>({label:'+  '+moduleNames[id],action:()=>changeModule(id,true)}))));
+        moduleTabs.append(moduleAdd);
+        function changeModule(id,add){const ws=window._getActiveWorkspace();if(!ws||!moduleIds.includes(id))return;const next=moduleList(ws).filter(n=>n!==id);if(add)next.push(id);else if(!confirm('Remove '+moduleNames[id]+' from this workspace?\nSaved data will not be deleted.'))return;try{window._setWorkspaceModules(ws.id,next);}catch(e){alert('Could not save section settings: '+e.message);return;}syncModules();if(add)setWorkspaceView(id);}
+        window.byobModuleOptions=id=>moduleControl('⋯',moduleNames[id]+' section options',b=>showModuleMenu(b,[{label:'Remove Section',danger:true,action:()=>changeModule(id,false)}]));
+        for(const [id,selector] of [['gallery','.gallery-head'],['news','.news-head'],['ai','.ai-header']])document.querySelector(selector).append(window.byobModuleOptions(id));
+        document.addEventListener('click',e=>{if(openModuleMenu&&!openModuleMenu.button.parentElement.contains(e.target))closeModuleMenu();});
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openModuleMenu){const b=openModuleMenu.button;closeModuleMenu();b.focus();}});
+        let moduleServiceEpoch=0, moduleServiceKey=null;
+        function syncModules(){
+            closeModuleMenu();
+            for(const id of moduleIds){const tab=document.getElementById('workspace-'+id+'-tab');tab.hidden=!enabledHere(id);if(tab.hidden)tab.tabIndex=-1;}
+            moduleAdd.hidden=moduleIds.every(enabledHere);
+            const selected=moduleTabs.querySelector('[aria-selected="true"]');if(selected?.hidden)setWorkspaceView('overview');
+            const news=enabledAnywhere('news'),ai=enabledAnywhere('ai'),key=String(news)+':'+String(ai);
+            if(!news)stopNewsModule();
+            if(key===moduleServiceKey)return;
+            moduleServiceKey=key;const epoch=++moduleServiceEpoch;
+            if(!window.byobModules){console.error('Module IPC is unavailable');return;}
+            window.byobModules.setServices({news,ai}).then(()=>{
+                if(epoch!==moduleServiceEpoch)return;
+                if(news)startNewsModule();
+                if(ai)window.byobAI?.snapshot().then(aiApply).catch(()=>{});
+            }).catch(e=>{if(epoch===moduleServiceEpoch){moduleServiceKey=null;stopNewsModule();console.error('Module services:',e);}});
+        }
+        window._syncWorkspaceModules=syncModules;
+
         /* Workspace views: keep the same DOM, trade data and event bindings. */
         function setWorkspaceView(view) {
-            const views = ['overview','log','gallery','news','ai'];
+            const views = ['overview','log','gallery','news','ai','review'];
             if (!views.includes(view)) return;
+            if(!enabledHere(view))view='overview';
+            closeModuleMenu();
             views.forEach(name => {
                 const active = name === view;
                 document.getElementById('workspace-' + name + '-panel').hidden = !active;
@@ -5372,12 +5440,14 @@
                 tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
             });
             if (view !== 'gallery') { galleryClear(); galleryClose(); }
+            if(view !== 'review') window.byobReviewClose?.();
             if (view === 'log') {
                 document.getElementById('log-section').open = true;
                 renderLog();
             } else if (view === 'gallery') renderGallery();
             else if (view === 'news') newsRender();
             else if (view === 'ai') aiRender();
+            else if (view === 'review') window.byobReviewOpen?.();
             else {
                 requestAnimationFrame(() => {
                     if (!document.getElementById('workspace-overview-panel').hidden && !document.getElementById('dashboard-container').classList.contains('hidden') && timelineChart) {
@@ -5387,13 +5457,14 @@
             }
         }
         window._setWorkspaceView = setWorkspaceView;
-        ['overview', 'log', 'gallery', 'news', 'ai'].forEach((view, i, views) => {
+        ['overview', 'log', 'gallery', 'news', 'ai', 'review'].forEach((view, i, views) => {
             const tab = document.getElementById('workspace-' + view + '-tab');
             tab.addEventListener('click', () => setWorkspaceView(view));
             tab.addEventListener('keydown', event => {
                 if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
                 event.preventDefault();
-                const next = event.key === 'Home' ? views[0] : event.key === 'End' ? views[views.length-1] : views[(i+(event.key==='ArrowRight'?1:-1)+views.length)%views.length];
+                const visible=views.filter(enabledHere),index=visible.indexOf(view);
+                const next = event.key === 'Home' ? visible[0] : event.key === 'End' ? visible[visible.length-1] : visible[(index+(event.key==='ArrowRight'?1:-1)+visible.length)%visible.length];
                 setWorkspaceView(next);
                 document.getElementById('workspace-' + next + '-tab').focus();
             });
@@ -5489,10 +5560,12 @@
         initLogMonth();
         updateUI();
         aiBind();
+        syncModules();
 
     })();
     </script>
 
     <script src="update-ui.js"></script>
+    <script src="review.js"></script>
 </body>
 </html>
