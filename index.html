@@ -1440,9 +1440,6 @@
         :is(#edge-content, #edge-companions) .rr-name { font-size:.75rem; font-weight:700; color:var(--rr-color); overflow-wrap:anywhere; }
         :is(#edge-content, #edge-companions) .rr-share { margin-left:auto; text-align:right; flex:none; font-size:.72rem; font-weight:700; color:rgb(var(--s200)); }
         :is(#edge-content, #edge-companions) .rr-count { display:block; font-size:.64rem; font-weight:400; color:rgb(var(--s400)); }
-        :is(#edge-content, #edge-companions) .rr-details { border-top:1px solid rgb(var(--line)); margin-top:12px; padding-top:9px; }
-        :is(#edge-content, #edge-companions) .rr-details summary { cursor:pointer; text-align:center; color:#818cf8; font-size:.72rem; font-weight:700; }
-        :is(#edge-content, #edge-companions) .rr-all { max-height:240px; overflow:auto; margin-top:8px; }
         @container (max-width: 300px) { :is(#edge-content, #edge-companions) .rr-layout { grid-template-columns:1fr; } :is(#edge-content, #edge-companions) .rr-donut { max-width:170px; margin:auto; } }
 
         /* Asset performance cards, contained within the existing Edge column. */
@@ -1513,9 +1510,62 @@
         #edge-conf-content .cf-count { font-size:.65rem; font-weight:700; border-radius:5px; padding:3px 6px; background:color-mix(in srgb,currentColor 12%,transparent); box-shadow:0 0 7px color-mix(in srgb,currentColor 20%,transparent); }
         #edge-conf-content .cf-win { color:rgb(var(--up)); } #edge-conf-content .cf-loss { color:rgb(var(--down)); } #edge-conf-content .cf-be { color:#a78bfa; }
         #edge-conf-content .cf-gauge { width:100%; overflow:visible; } 
-        #edge-conf-content .cf-more { width:100%; padding:7px; margin-top:5px; color:#818cf8; font-size:.72rem; font-weight:700; cursor:pointer; }
+        #edge-conf-content .cf-more, :is(#edge-content, #edge-companions) .rr-more { width:100%; padding:8px; margin-top:9px; border:1px solid rgb(var(--line)); border-radius:8px; background:rgb(var(--field)); color:#818cf8; font-size:.72rem; font-weight:700; cursor:pointer; transition:border-color .15s, box-shadow .15s; }
+        #edge-conf-content .cf-more:hover, :is(#edge-content, #edge-companions) .rr-more:hover { border-color:rgb(129 140 248 / .7); box-shadow:0 4px 14px rgb(129 140 248 / .18); }
+        #edge-conf-content .cf-more:focus-visible, :is(#edge-content, #edge-companions) .rr-more:focus-visible { outline:2px solid rgb(var(--accent)); outline-offset:2px; }
         #edge-conf-content [hidden] { display:none !important; }
         @container (max-width:220px) { #edge-conf-content .cf-card { grid-template-columns:minmax(0,1fr) 64px; padding:6px; } }
+
+        #edge-viewall-modal .cf-card { min-width:0; display:grid; grid-template-columns:minmax(0,1fr) 92px; align-items:center; gap:6px; padding:9px; border-radius:10px; border:1px solid rgb(var(--line)); background:rgb(var(--field) / .65); }
+        #edge-viewall-modal .cf-card.is-best { border-color:rgb(var(--amber) / .4); box-shadow:0 0 9px rgb(var(--amber) / .12); }
+        #edge-viewall-modal .cf-tags,#edge-viewall-modal .cf-counts,#edge-viewall-modal .cf-money { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+        #edge-viewall-modal .cf-tag { font-size:.68rem; font-weight:700; padding:2px 6px; border:1px solid; border-radius:6px; overflow-wrap:anywhere; max-width:100%; box-shadow:0 0 8px color-mix(in srgb,currentColor 24%,transparent); }
+        #edge-viewall-modal .cf-money { margin:7px 0; font-size:.65rem; color:rgb(var(--s400)); }
+        #edge-viewall-modal .cf-money strong { font-size:.95rem; overflow-wrap:anywhere; }
+        #edge-viewall-modal .cf-count { font-size:.65rem; font-weight:700; border-radius:5px; padding:3px 6px; background:color-mix(in srgb,currentColor 12%,transparent); box-shadow:0 0 7px color-mix(in srgb,currentColor 20%,transparent); }
+        #edge-viewall-modal .cf-win { color:rgb(var(--up)); } #edge-viewall-modal .cf-loss { color:rgb(var(--down)); } #edge-viewall-modal .cf-be { color:#a78bfa; }
+        #edge-viewall-modal .cf-gauge { width:100%; overflow:visible; } 
+
+        /* Edge "View All" modal (Confluence Setups + Risk : Reward). */
+        #edge-viewall-modal { position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:20px 16px; background:rgb(0 0 0 / .62); backdrop-filter:blur(3px); }
+        #edge-viewall-modal[hidden] { display:none !important; }
+        #edge-viewall-modal [hidden] { display:none !important; }
+        #edge-viewall-modal .va-dialog { width:min(780px,100%); max-height:min(84vh,100%); display:flex; flex-direction:column; overflow:hidden; background:rgb(var(--card)); border:1px solid rgb(var(--line)); border-radius:16px; box-shadow:0 24px 70px rgb(0 0 0 / .55); }
+        #edge-viewall-modal .va-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:16px 18px; border-bottom:1px solid rgb(var(--line) / .8); }
+        #edge-viewall-modal .va-title { display:flex; align-items:center; gap:9px; margin:0; font-size:.8rem; font-weight:800; letter-spacing:.12em; color:rgb(var(--white)); }
+        #edge-viewall-modal .va-title::before { content:""; width:6px; height:6px; border-radius:50%; background:rgb(var(--accent)); box-shadow:0 0 8px rgb(var(--accent) / .8); }
+        #edge-viewall-modal .va-sub { margin-top:3px; font-size:.7rem; color:rgb(var(--s500)); }
+        #edge-viewall-modal .va-close { flex:none; width:30px; height:30px; border-radius:8px; border:1px solid rgb(var(--line)); background:rgb(var(--field)); color:rgb(var(--s300)); font-size:1rem; line-height:1; cursor:pointer; transition:border-color .15s,color .15s; }
+        #edge-viewall-modal .va-close:hover { border-color:rgb(var(--down) / .6); color:rgb(var(--down)); }
+        #edge-viewall-modal .va-close:focus-visible, #edge-viewall-modal .va-tab:focus-visible, #edge-viewall-modal .va-search:focus-visible { outline:2px solid rgb(var(--accent)); outline-offset:2px; }
+        #edge-viewall-modal .va-tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:12px 18px 0; }
+        #edge-viewall-modal .va-tabs { display:inline-flex; gap:2px; padding:2px; border:1px solid rgb(var(--line)); border-radius:8px; background:rgb(var(--field)); }
+        #edge-viewall-modal .va-tab { padding:4px 9px; min-height:24px; border:1px solid transparent; border-radius:5px; background:transparent; color:rgb(var(--s400)); font-size:.68rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+        #edge-viewall-modal .va-tab[aria-pressed="true"] { background:rgb(var(--accent) / .22); color:rgb(var(--accent)); border-color:rgb(var(--accent) / .4); box-shadow:0 6px 18px rgb(var(--accent) / .22); }
+        #edge-viewall-modal .va-search { flex:1; min-width:150px; height:32px; padding:0 10px; border-radius:8px; border:1px solid rgb(var(--line)); background:rgb(var(--field)); color:rgb(var(--white)); font-size:.75rem; outline:none; }
+        #edge-viewall-modal .va-search:focus { border-color:rgb(var(--accent) / .7); }
+        #edge-viewall-modal .va-body { padding:14px 18px 18px; overflow:auto; scrollbar-width:thin; }
+        #edge-viewall-modal .va-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:10px; }
+        #edge-viewall-modal .va-item { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:7px; min-width:0; }
+        #edge-viewall-modal .va-rank { font-size:.62rem; font-weight:800; color:rgb(var(--s600)); min-width:20px; }
+        #edge-viewall-modal .va-empty { padding:30px; text-align:center; color:rgb(var(--s500)); font-size:.75rem; }
+        #edge-viewall-modal .va-scroll { overflow-x:auto; }
+        #edge-viewall-modal .va-table { width:100%; border-collapse:collapse; font-size:.75rem; font-variant-numeric:tabular-nums; }
+        #edge-viewall-modal .va-table th { position:sticky; top:-14px; z-index:1; background:rgb(var(--card)); padding:0 8px 8px; text-align:right; font-size:.6rem; font-weight:800; letter-spacing:.1em; color:rgb(var(--s500)); white-space:nowrap; }
+        #edge-viewall-modal .va-table td { padding:9px 8px; text-align:right; border-top:1px solid rgb(var(--line) / .6); white-space:nowrap; }
+        #edge-viewall-modal .va-table th:first-child, #edge-viewall-modal .va-table td:first-child { text-align:left; }
+        #edge-viewall-modal .va-table tbody tr:hover td { background:rgb(var(--line) / .2); }
+        #edge-viewall-modal .va-name { display:inline-flex; align-items:center; gap:8px; font-weight:800; color:var(--va-color); }
+        #edge-viewall-modal .va-dot { width:8px; height:8px; border-radius:50%; background:var(--va-color); box-shadow:0 0 8px var(--va-color); }
+        #edge-viewall-modal .va-use { display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; }
+        #edge-viewall-modal .va-bar { display:block; width:70px; height:6px; border-radius:99px; background:rgb(var(--s800)); overflow:hidden; }
+        #edge-viewall-modal .va-bar i { display:block; height:100%; background:var(--va-color); box-shadow:0 0 8px var(--va-color); }
+        #edge-viewall-modal .va-sort { border:0; background:transparent; padding:2px 0; font:inherit; letter-spacing:inherit; color:inherit; cursor:pointer; }
+        #edge-viewall-modal .va-sort:hover { color:rgb(var(--s200)); }
+        #edge-viewall-modal .va-sort:focus-visible { outline:2px solid rgb(var(--accent)); outline-offset:2px; border-radius:3px; }
+        #edge-viewall-modal .va-table th[aria-sort] { color:rgb(var(--accent)); }
+        #edge-viewall-modal .va-hint { margin:10px 0 0; font-size:.65rem; color:rgb(var(--s500)); }
+        #edge-viewall-modal .va-up { color:rgb(var(--up)); } #edge-viewall-modal .va-down { color:rgb(var(--down)); } #edge-viewall-modal .va-flat { color:rgb(var(--s500)); }
 
         /* BY DAY: compact diverging weekly chart, isolated from other Edge groups. */
         #edge-content .weekday-chart { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
@@ -2312,6 +2362,23 @@
                             </div>
         </div>
     </aside>
+
+    <div id="edge-viewall-modal" hidden>
+        <div class="va-dialog" role="dialog" aria-modal="true" aria-labelledby="va-title">
+            <div class="va-head">
+                <div><h2 class="va-title" id="va-title"></h2><div class="va-sub" id="va-sub"></div></div>
+                <button type="button" class="va-close" id="va-close" aria-label="Close">&#10005;</button>
+            </div>
+            <div class="va-tools" id="va-tools" hidden>
+                <div class="va-tabs" role="group" aria-label="Confluence view">
+                    <button type="button" class="va-tab" data-va-mode="single">Individual</button>
+                    <button type="button" class="va-tab" data-va-mode="combo">Combinations</button>
+                </div>
+                <input type="search" class="va-search" id="va-search" placeholder="Search confluence…" aria-label="Search confluence" autocomplete="off">
+            </div>
+            <div class="va-body" id="va-body"></div>
+        </div>
+    </div>
 
     <div id="delete-modal" class="fixed inset-0 z-50 flex items-center justify-center" style="display:none; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);">
         <div class="bg-[rgb(var(--card))] border border-slate-700/50 rounded-xl p-6 max-w-sm w-full mx-4 shadow-2xl">
@@ -4314,6 +4381,83 @@
             });
         }
 
+        /* Edge "View All" modal. Content comes from the providers that renderEdge registers,
+           so it always reflects the same filtered data as the cards on the dashboard. */
+        const edgeViewAll = { conf: null, rr: null, type: null, last: null, rrSort: { k: 'use', dir: -1 } };
+        function renderEdgeViewAll() {
+            const modal = document.getElementById('edge-viewall-modal');
+            if (!modal || modal.hidden) return;
+            const type = edgeViewAll.type, p = edgeViewAll[type];
+            if (!p) { closeEdgeViewAll(); return; }
+            const tools = document.getElementById('va-tools'), body = document.getElementById('va-body');
+            document.getElementById('va-title').textContent = type === 'conf' ? 'CONFLUENCE SETUPS' : 'RISK : REWARD';
+            tools.hidden = type !== 'conf';
+            if (type === 'conf') {
+                const mode = p.mode(), rows = p.rows();
+                const q = document.getElementById('va-search').value.trim().toLowerCase();
+                tools.querySelectorAll('.va-tab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vaMode === mode)));
+                const items = rows.map((r, i) => ({ r, i })).filter(x => !q || x.r.names.some(c => p.label(c).toLowerCase().includes(q)));
+                body.innerHTML = items.length
+                    ? '<div class="va-list">' + items.map(x => '<div class="va-item"><span class="va-rank">#' + (x.i + 1) + '</span>' + p.card(x.r, x.i) + '</div>').join('') + '</div>'
+                    : '<p class="va-empty">Nothing found</p>';
+                document.getElementById('va-sub').textContent = rows.length + (mode === 'combo' ? ' combinations' : ' confluences') + ' · sorted by Net PnL';
+            } else {
+                body.innerHTML = p.html();
+                document.getElementById('va-sub').textContent = p.sub;
+            }
+        }
+        function openEdgeViewAll(type, trigger) {
+            const modal = document.getElementById('edge-viewall-modal');
+            if (!modal || !edgeViewAll[type]) return;
+            edgeViewAll.type = type;
+            if (type === 'rr') edgeViewAll.rrSort = { k: 'use', dir: -1 };
+            edgeViewAll.last = trigger || document.activeElement;
+            document.getElementById('va-search').value = '';
+            modal.hidden = false;
+            renderEdgeViewAll();
+            document.getElementById('va-close').focus();
+        }
+        function closeEdgeViewAll() {
+            const modal = document.getElementById('edge-viewall-modal');
+            if (!modal || modal.hidden) return;
+            modal.hidden = true;
+            edgeViewAll.type = null;
+            document.getElementById('va-body').innerHTML = '';
+            const t = edgeViewAll.last;
+            edgeViewAll.last = null;
+            if (t && t.isConnected && typeof t.focus === 'function') t.focus();
+        }
+        (function bindEdgeViewAll() {
+            const modal = document.getElementById('edge-viewall-modal');
+            if (!modal) return;
+            document.getElementById('va-close').addEventListener('click', closeEdgeViewAll);
+            modal.addEventListener('mousedown', e => { if (e.target === modal) closeEdgeViewAll(); });
+            document.getElementById('va-search').addEventListener('input', renderEdgeViewAll);
+            document.getElementById('va-body').addEventListener('click', e => {
+                const b = e.target.closest('[data-va-sort]');
+                if (!b || edgeViewAll.type !== 'rr') return;
+                const k = b.dataset.vaSort, st = edgeViewAll.rrSort;
+                if (st.k === k) st.dir *= -1; else { st.k = k; st.dir = k === 'label' ? 1 : -1; }
+                renderEdgeViewAll();
+                document.querySelector('#va-body [data-va-sort="' + k + '"]')?.focus();
+            });
+            modal.querySelectorAll('.va-tab').forEach(b => b.addEventListener('click', () => {
+                if (edgeViewAll.conf) edgeViewAll.conf.setMode(b.dataset.vaMode);
+                renderEdgeViewAll();
+            }));
+            document.addEventListener('keydown', e => {
+                if (modal.hidden) return;
+                if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeEdgeViewAll(); return; }
+                if (e.key !== 'Tab') return;
+                const f = [...modal.querySelectorAll('button, input')].filter(el => !el.disabled && el.offsetParent !== null);
+                if (!f.length) return;
+                const first = f[0], last = f[f.length - 1];
+                if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+                else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }, true);
+        })();
+
         function renderEdge() {
             const data = getEdgeFiltered();
             const box  = document.getElementById('edge-content');
@@ -4450,58 +4594,92 @@
             const confRoot=document.getElementById('edge-conf-content');
             const confMode=confRoot.dataset.mode==='combo'?'combo':'single';
             const confSection=`<div class="edge-extra"><div class="cf-header"><h3 class="edge-heading">CONFLUENCE SETUPS</h3><div class="cf-tabs" role="group" aria-label="Confluence view"><button type="button" class="cf-tab" data-cf-mode="single" aria-pressed="${confMode==='single'}">Individual</button><button type="button" class="cf-tab" data-cf-mode="combo" aria-pressed="${confMode==='combo'}">Combinations</button></div></div><div class="cf-meta text-[0.65rem] text-slate-500">${confTrades.length} of ${data.length} trades have confluences</div><div class="cf-results"></div></div>`;
-            function renderConf(mode,expanded=false) {
+            function renderConf(mode) {
                 confRoot.dataset.mode=mode;
                 confRoot.querySelectorAll('.cf-tab').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.cfMode===mode)));
                 const rows=confRows(mode==='combo'?combo:single);
                 const target=confRoot.querySelector('.cf-results');
-                target.innerHTML=`<div class="cf-list">${rows.slice(0,expanded?rows.length:3).map(confCard).join('') || '<p class="edge-empty">'+(mode==='combo'?'No combinations yet (2+ confluences on one trade)':'No confluence data yet')+'</p>'}</div>${rows.length>3?`<button type="button" class="cf-more" aria-expanded="${expanded}">${expanded?'Show Less':`View All (${rows.length})`}</button>`:''}`;
-                target.querySelector('.cf-more')?.addEventListener('click',()=>renderConf(mode,!expanded));
+                target.innerHTML=`<div class="cf-list">${rows.slice(0,3).map(confCard).join('') || '<p class="edge-empty">'+(mode==='combo'?'No combinations yet (2+ confluences on one trade)':'No confluence data yet')+'</p>'}</div>${rows.length>3?`<button type="button" class="cf-more" aria-haspopup="dialog">View All (${rows.length})</button>`:''}`;
+                target.querySelector('.cf-more')?.addEventListener('click',e=>openEdgeViewAll('conf',e.currentTarget));
             }
+            edgeViewAll.conf = confTrades.length ? {
+                mode: () => confRoot.dataset.mode==='combo'?'combo':'single',
+                setMode: m => renderConf(m==='combo'?'combo':'single'),
+                rows: () => confRows(confRoot.dataset.mode==='combo'?combo:single),
+                card: confCard,
+                label: confLabel
+            } : null;
 
             // Realized R distribution, using the existing signed PnL and risk convention.
             const rrTrades = data.filter(t => typeof t.riskAmount === 'number' && Number.isFinite(t.riskAmount) && t.riskAmount > 0 && Number.isFinite(pnlSigned(t)) && Number.isFinite(Math.abs(pnlSigned(t)) / t.riskAmount * 10));
             const groups = new Map();
             rrTrades.forEach(t => {
-                const r = Math.round(Math.abs(pnlSigned(t)) / t.riskAmount * 10) / 10;
+                const raw = Math.abs(pnlSigned(t)) / t.riskAmount;
                 const outcome = effectiveOutcome(t);
                 const kind = outcome === 'WIN' ? 'win' : outcome === 'LOSS' ? 'loss' : 'be';
+                // Realized R is grouped in 0.5R steps; a decided trade never drops below 0.5R, so it cannot read as BE.
+                const r = kind === 'be' ? 0 : Math.max(0.5, Math.round(raw * 2) / 2);
                 const label = kind === 'win' ? '1:' + r : kind === 'loss' ? '-' + r + 'R' : '1:0';
                 const key = kind + '|' + label;
-                if (!groups.has(key)) groups.set(key, {label, sortVal: kind === 'loss' ? -r : kind === 'win' ? r : 0, list: []});
+                if (!groups.has(key)) groups.set(key, {label, kind, sortVal: kind === 'loss' ? -r : kind === 'win' ? r : 0, list: []});
                 groups.get(key).list.push(t);
             });
-            const rows = [...groups.values()].sort((a,b) => b.list.length - a.list.length || b.sortVal - a.sortVal || a.label.localeCompare(b.label));
+            // Colours follow the R order: wins run from cool (low R) to warm (high R), losses are red, BE is purple.
+            const rrOfKind = kind => [...groups.values()].filter(g => g.kind === kind).sort((a,b) => Math.abs(a.sortVal) - Math.abs(b.sortVal));
+            const rrWins = rrOfKind('win');
+            rrWins.forEach((g,i) => { g.color = 'hsl(' + (rrWins.length > 1 ? Math.round(200 - 160 * i / (rrWins.length - 1)) : 200) + ' 80% 62%)'; });
+            rrOfKind('loss').forEach((g,i) => { g.color = 'hsl(' + (358 - i * 12) + ' 82% ' + Math.max(46, 66 - i * 4) + '%)'; });
+            rrOfKind('be').forEach(g => { g.color = 'hsl(262 85% 72%)'; });
+            // Default order: most used first; ties go to the higher Net PnL, then the higher R.
+            const rows = [...groups.values()].sort((a,b) => b.list.length - a.list.length || net(b.list) - net(a.list) || b.sortVal - a.sortVal || a.label.localeCompare(b.label));
             const total = rrTrades.length;
-            const palette = ['#22c97a','#818cf8','#eab308','#38bdf8','#f472b6'];
-            const top = rows.slice(0,5).map((r,i) => ({...r,color:palette[i]}));
+            const top = rows.slice(0,5);
             const displayed = [...top];
-            if (rows.length > 5) displayed.push({label:'Others', color:'#64748b', list:rows.slice(5).flatMap(r=>r.list)});
+            if (rows.length > 5) displayed.push({label:'Others', color:'#64748b', extra:(rows.length - 5) + ' ratios', list:rows.slice(5).flatMap(r=>r.list)});
             const share = r => total ? r.list.length / total * 100 : 0;
             const tip = r => {
                 const decided = r.list.filter(t => ['WIN','LOSS'].includes(effectiveOutcome(t))).length;
                 const wins = r.list.filter(t => effectiveOutcome(t) === 'WIN').length;
                 return `${r.label} | ${r.list.length} Trades | Usage: ${share(r).toFixed(1)}% | Win Rate: ${decided ? (wins / decided * 100).toFixed(1)+'%' : '—'} | Net PnL: ${net(r.list) === 0 ? '$0' : fmtDollar(net(r.list))}`;
             };
-            const legend = r => `<div class="rr-label" tabindex="0" style="--rr-color:${r.color}" title="${escAttr(tip(r))}" aria-label="${escAttr(tip(r))}"><span class="rr-dot"></span><span class="rr-name">${escAttr(r.label)}</span><span class="rr-share">${share(r).toFixed(1)}%<span class="rr-count">${r.list.length} Trades</span></span></div>`;
+            const legend = r => `<div class="rr-label" tabindex="0" style="--rr-color:${r.color}" title="${escAttr(tip(r))}" aria-label="${escAttr(tip(r))}"><span class="rr-dot"></span><span class="rr-name">${escAttr(r.label)}</span><span class="rr-share">${share(r).toFixed(1)}%<span class="rr-count">${r.list.length} Trades${r.extra?' · '+escAttr(r.extra):''}</span></span></div>`;
             let offset = 0;
             const arcs = displayed.map(r => {
                 const length = share(r), gap = displayed.length > 1 ? Math.min(1.6,length * .22) : 0;
                 const start = offset + gap/2;
                 offset += length;
-                return `<circle class="rr-segment" cx="100" cy="100" r="76" pathLength="100" fill="none" stroke="${r.color}" stroke-width="14" stroke-dasharray="${length-gap} ${100-length+gap}" stroke-dashoffset="${-start}" transform="rotate(-90 100 100)" style="filter:drop-shadow(0 0 4px ${r.color}66)" tabindex="0" aria-label="${escAttr(tip(r))}"><title>${escAttr(tip(r))}</title></circle>`;
+                return `<circle class="rr-segment" cx="100" cy="100" r="76" pathLength="100" fill="none" stroke="${r.color}" stroke-width="14" stroke-dasharray="${length-gap} ${100-length+gap}" stroke-dashoffset="${-start}" transform="rotate(-90 100 100)" style="filter:drop-shadow(0 0 4px color-mix(in srgb, ${r.color} 40%, transparent))" tabindex="0" aria-label="${escAttr(tip(r))}"><title>${escAttr(tip(r))}</title></circle>`;
             }).join('');
+            const rrMoney = v => v === 0 ? '$0' : fmtDollar(v);
+            const rrStats = r => {
+                const decided = r.list.filter(t => ['WIN','LOSS'].includes(effectiveOutcome(t))).length;
+                const wins = r.list.filter(t => effectiveOutcome(t) === 'WIN').length;
+                return { n: r.list.length, use: share(r), wr: decided ? wins / decided * 100 : null, pnl: net(r.list) };
+            };
+            edgeViewAll.rr = total ? {
+                sub: rows.length + ' ratios · ' + total + ' trades · grouped by 0.5R',
+                html: () => {
+                    const st = edgeViewAll.rrSort;
+                    const val = (r, k) => { const x = rrStats(r); return k === 'label' ? r.sortVal : k === 'n' ? x.n : k === 'use' ? x.use : k === 'wr' ? (x.wr === null ? -1 : x.wr) : x.pnl; };
+                    const list = rows.map(r => ({ r, x: rrStats(r) })).sort((a,b) => (val(a.r, st.k) - val(b.r, st.k)) * st.dir || b.x.pnl - a.x.pnl || b.r.sortVal - a.r.sortVal);
+                    const head = [['label','R:R'],['n','TRADES'],['use','USAGE'],['wr','WIN RATE'],['pnl','NET PNL']].map(([k,t]) =>
+                        `<th${st.k === k ? ` aria-sort="${st.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="va-sort" data-va-sort="${k}">${t}${st.k === k ? (st.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('');
+                    return '<div class="va-scroll"><table class="va-table"><thead><tr>' + head + '</tr></thead><tbody>' + list.map(({ r, x }) =>
+                        `<tr style="--va-color:${r.color}"><td><span class="va-name"><span class="va-dot"></span>${escAttr(r.label)}</span></td><td>${x.n}</td><td><span class="va-use"><span class="va-bar"><i style="width:${Math.min(100,x.use).toFixed(1)}%"></i></span>${x.use.toFixed(1)}%</span></td><td class="${x.wr===null?'va-flat':x.wr>=50?'va-up':'va-down'}">${x.wr===null?'—':x.wr.toFixed(1)+'%'}</td><td class="${x.pnl>0?'va-up':x.pnl<0?'va-down':'va-flat'}" style="font-weight:800">${rrMoney(x.pnl)}</td></tr>`).join('') + '</tbody></table></div><p class="va-hint">Click a column header to sort · click again to reverse</p>';
+                }
+            } : null;
             const most = top[0];
             const riskSection = `<div class="edge-extra rr-card">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-3"><h3 class="text-[0.6rem] font-extrabold text-slate-500 tracking-[0.14em] uppercase">Risk : Reward</h3><span class="text-[0.6rem] text-slate-500">${total} of ${data.length} trades have valid Risk logged</span></div>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-3"><h3 class="text-[0.6rem] font-extrabold text-slate-500 tracking-[0.14em] uppercase">Risk : Reward</h3><span class="text-[0.6rem] text-slate-500">${total} of ${data.length} trades have valid Risk logged · grouped by 0.5R</span></div>
                 <div class="rr-layout"><svg class="rr-donut" viewBox="0 0 200 200" aria-label="Realized risk reward distribution"><circle cx="100" cy="100" r="76" fill="none" stroke="rgb(var(--s800))" stroke-width="14"/>${arcs}<g pointer-events="none" text-anchor="middle"><text x="100" y="80" font-size="10" fill="rgb(var(--s400))" letter-spacing="1">${most?'MOST USED':'NO DATA'}</text><text x="100" y="108" font-size="${most && most.label.length>7?16:26}" font-weight="800" fill="${most?most.color:'rgb(var(--s400))'}">${most?escAttr(most.label):'—'}</text><text x="100" y="128" font-size="13" fill="rgb(var(--s400))">${most?share(most).toFixed(1)+'%':'0 Trades'}</text></g></svg><div>${displayed.map(legend).join('') || '<p class="edge-empty">Log risk amounts to see R:R distribution.</p>'}</div></div>
-                ${rows.length>5?`<details class="rr-details"><summary>View All R:R (${rows.length})</summary><div class="rr-all">${rows.map((r,i)=>legend({...r,color:palette[i]||'#64748b'})).join('')}</div></details>`:''}
+                ${rows.length>5?`<button type="button" class="rr-more" aria-haspopup="dialog">View All R:R (${rows.length})</button>`:''}
             </div>`;
             box.innerHTML = `${col1}${col2}${col3}${assetSection}` || '<p class="edge-empty">No edge data yet</p>';
             const riskRoot=document.getElementById('edge-risk-content');
             const companions=document.getElementById('edge-companions');
             riskRoot.hidden=!total;
             riskRoot.innerHTML=total?riskSection:'';
+            riskRoot.querySelector('.rr-more')?.addEventListener('click',e=>openEdgeViewAll('rr',e.currentTarget));
             confRoot.hidden=!confTrades.length;
             confRoot.innerHTML=confTrades.length?confSection:'';
             companions.hidden=riskRoot.hidden && confRoot.hidden;
@@ -4510,6 +4688,7 @@
                 confRoot.querySelectorAll('.cf-tab').forEach(btn=>btn.addEventListener('click',()=>renderConf(btn.dataset.cfMode)));
                 renderConf(confMode);
             }
+            renderEdgeViewAll();
         }
 
         /* ══════════════════════════════════════════════════════
