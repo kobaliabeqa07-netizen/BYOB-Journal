@@ -1537,13 +1537,11 @@
         #edge-viewall-modal .va-sub { margin-top:3px; font-size:.7rem; color:rgb(var(--s500)); }
         #edge-viewall-modal .va-close { flex:none; width:30px; height:30px; border-radius:8px; border:1px solid rgb(var(--line)); background:rgb(var(--field)); color:rgb(var(--s300)); font-size:1rem; line-height:1; cursor:pointer; transition:border-color .15s,color .15s; }
         #edge-viewall-modal .va-close:hover { border-color:rgb(var(--down) / .6); color:rgb(var(--down)); }
-        #edge-viewall-modal .va-close:focus-visible, #edge-viewall-modal .va-tab:focus-visible, #edge-viewall-modal .va-search:focus-visible { outline:2px solid rgb(var(--accent)); outline-offset:2px; }
+        #edge-viewall-modal .va-close:focus-visible, #edge-viewall-modal .va-tab:focus-visible { outline:2px solid rgb(var(--accent)); outline-offset:2px; }
         #edge-viewall-modal .va-tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:12px 18px 0; }
         #edge-viewall-modal .va-tabs { display:inline-flex; gap:2px; padding:2px; border:1px solid rgb(var(--line)); border-radius:8px; background:rgb(var(--field)); }
         #edge-viewall-modal .va-tab { padding:4px 9px; min-height:24px; border:1px solid transparent; border-radius:5px; background:transparent; color:rgb(var(--s400)); font-size:.68rem; font-weight:700; cursor:pointer; white-space:nowrap; }
         #edge-viewall-modal .va-tab[aria-pressed="true"] { background:rgb(var(--accent) / .22); color:rgb(var(--accent)); border-color:rgb(var(--accent) / .4); box-shadow:0 6px 18px rgb(var(--accent) / .22); }
-        #edge-viewall-modal .va-search { flex:1; min-width:150px; height:32px; padding:0 10px; border-radius:8px; border:1px solid rgb(var(--line)); background:rgb(var(--field)); color:rgb(var(--white)); font-size:.75rem; outline:none; }
-        #edge-viewall-modal .va-search:focus { border-color:rgb(var(--accent) / .7); }
         #edge-viewall-modal .va-body { padding:14px 18px 18px; overflow:auto; scrollbar-width:thin; }
         #edge-viewall-modal .va-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:10px; }
         #edge-viewall-modal .va-item { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:7px; min-width:0; }
@@ -2374,7 +2372,6 @@
                     <button type="button" class="va-tab" data-va-mode="single">Individual</button>
                     <button type="button" class="va-tab" data-va-mode="combo">Combinations</button>
                 </div>
-                <input type="search" class="va-search" id="va-search" placeholder="Search confluence…" aria-label="Search confluence" autocomplete="off">
             </div>
             <div class="va-body" id="va-body"></div>
         </div>
@@ -4394,12 +4391,11 @@
             tools.hidden = type !== 'conf';
             if (type === 'conf') {
                 const mode = p.mode(), rows = p.rows();
-                const q = document.getElementById('va-search').value.trim().toLowerCase();
                 tools.querySelectorAll('.va-tab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vaMode === mode)));
-                const items = rows.map((r, i) => ({ r, i })).filter(x => !q || x.r.names.some(c => p.label(c).toLowerCase().includes(q)));
+                const items = rows.map((r, i) => ({ r, i }));
                 body.innerHTML = items.length
                     ? '<div class="va-list">' + items.map(x => '<div class="va-item"><span class="va-rank">#' + (x.i + 1) + '</span>' + p.card(x.r, x.i) + '</div>').join('') + '</div>'
-                    : '<p class="va-empty">Nothing found</p>';
+                    : '<p class="va-empty">No confluence data</p>';
                 document.getElementById('va-sub').textContent = rows.length + (mode === 'combo' ? ' combinations' : ' confluences') + ' · sorted by Net PnL';
             } else {
                 body.innerHTML = p.html();
@@ -4412,7 +4408,6 @@
             edgeViewAll.type = type;
             if (type === 'rr') edgeViewAll.rrSort = { k: 'use', dir: -1 };
             edgeViewAll.last = trigger || document.activeElement;
-            document.getElementById('va-search').value = '';
             modal.hidden = false;
             renderEdgeViewAll();
             document.getElementById('va-close').focus();
@@ -4432,7 +4427,6 @@
             if (!modal) return;
             document.getElementById('va-close').addEventListener('click', closeEdgeViewAll);
             modal.addEventListener('mousedown', e => { if (e.target === modal) closeEdgeViewAll(); });
-            document.getElementById('va-search').addEventListener('input', renderEdgeViewAll);
             document.getElementById('va-body').addEventListener('click', e => {
                 const b = e.target.closest('[data-va-sort]');
                 if (!b || edgeViewAll.type !== 'rr') return;
@@ -4606,8 +4600,7 @@
                 mode: () => confRoot.dataset.mode==='combo'?'combo':'single',
                 setMode: m => renderConf(m==='combo'?'combo':'single'),
                 rows: () => confRows(confRoot.dataset.mode==='combo'?combo:single),
-                card: confCard,
-                label: confLabel
+                card: confCard
             } : null;
 
             // Realized R distribution, using the existing signed PnL and risk convention.
