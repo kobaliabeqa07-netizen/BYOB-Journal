@@ -44,17 +44,6 @@ contextBridge.exposeInMainWorld('byobWorkspace', {
 
 contextBridge.exposeInMainWorld('byobNews', { calendar: (force=false) => ipcRenderer.invoke('news:calendar', force===true) });
 
-contextBridge.exposeInMainWorld('byobAI', {
-    snapshot: () => ipcRenderer.invoke('ai:snapshot'),
-    refresh: () => ipcRenderer.invoke('ai:refresh'),
-    history: () => ipcRenderer.invoke('ai:history'),
-    get: date => ipcRenderer.invoke('ai:get', date),
-    markRead: date => ipcRenderer.invoke('ai:read', date),
-    openSource: url => ipcRenderer.invoke('ai:source', url),
-    onState: callback => ipcRenderer.on('ai:state', (_event, state) => callback(state)),
-    onOpen: callback => ipcRenderer.on('ai:open', () => callback())
-});
-
 contextBridge.exposeInMainWorld('byobTheme', {
     set: (name) => ipcRenderer.send('theme:set', name)
 });
@@ -76,4 +65,4 @@ contextBridge.exposeInMainWorld('byobReview', {
  copyImage:id=>ipcRenderer.invoke('review:copy-image',id),backup:()=>ipcRenderer.invoke('review:backup'),restore:()=>ipcRenderer.invoke('review:restore')
 });
 
-contextBridge.exposeInMainWorld('byobModules',{setServices: state=>ipcRenderer.invoke('modules:set-services',{news:state?.news===true,ai:state?.ai===true})});
+contextBridge.exposeInMainWorld('byobModules',{setServices: state=>ipcRenderer.invoke('modules:set-services',{news:state?.news===true})});
