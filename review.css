@@ -1195,3 +1195,11 @@
 :is(#workspace-review-panel,#workspace-analytics-panel) .rv-data-period-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--rv-muted)}
 :is(#workspace-review-panel,#workspace-analytics-panel) .rv-data-period-range{font-size:13px;font-weight:650;color:var(--rv-text);font-variant-numeric:tabular-nums}
 :is(#workspace-review-panel,#workspace-analytics-panel) .rv-data-period-detail{font-size:11px;color:var(--rv-muted)}
+
+/* Highlight only matching values within the current chart. */
+[data-rv-series]{transition:opacity .12s;cursor:help}
+.rv-series-muted{opacity:.27!important}
+.rv-series-active:is(.rv-all-values-key,.rv-comparison-legend-item){color:var(--rv-text);text-decoration:underline;text-underline-offset:4px}
+.rv-series-tip:popover-open{position:fixed;inset:auto;margin:0;pointer-events:none;display:grid;gap:4px;max-width:min(330px,85vw);max-height:70vh;overflow-wrap:anywhere;white-space:normal;box-sizing:border-box;padding:11px 14px;border:1px solid #526078;border-radius:9px;background:#121925;color:#c5d1e4;box-shadow:0 6px 24px #0007;font:500 13px/1.4 system-ui;text-align:left}
+.rv-series-tip:popover-open>strong{color:white;font:700 14px/1.4 system-ui;white-space:normal}
+.rv-series-tip:popover-open>span:last-child{color:#fff;font-variant-numeric:tabular-nums}
